@@ -37,7 +37,6 @@ export function YouTube({ url, title }: { url: string; title?: string }) {
           <span className="bl-video-play" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
           </span>
-          <span className="bl-video-tag" aria-hidden="true">Play video</span>
         </button>
       )}
     </div>

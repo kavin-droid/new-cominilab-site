@@ -43,6 +43,11 @@ export default function BlogPost({ post }: { post: BlogPost }) {
             <figure className="bl-cover">
               <img src={post.coverImage} alt="" fetchPriority="high" />
             </figure>
+            {post.coverCredit ? (
+              <p className="bl-credit">
+                Image credit: <a href={post.coverCredit.href} target="_blank" rel="noopener noreferrer">{post.coverCredit.name}</a>
+              </p>
+            ) : null}
           </div>
         ) : null}
 

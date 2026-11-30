@@ -16,5 +16,7 @@ export type BlogPost = {
   dek: string | null;
   /** Local path under /public, e.g. "/images/blog/how-kids-actually-learn.webp"; null if none. */
   coverImage: string | null;
+  /** Who the cover image is from, shown small and grey under it (the original posts' "Image credit" lines). */
+  coverCredit?: { name: string; href: string } | null;
   body: BlogBlock[];
 };

@@ -4,6 +4,10 @@
   "date": "2024-08-19",
   "dek": null,
   "coverImage": "/images/blog/community-microschools-make-the-most-financial-sense.webp",
+  "coverCredit": {
+    "name": "The Economic Times",
+    "href": "https://economictimes.indiatimes.com/news/india/the-cost-of-raising-a-child-in-india-school-costs-30-lakh-college-a-crore/articleshow/93607066.cms?from=mdr"
+  },
   "body": [
     {
       "type": "paragraph",
@@ -88,10 +92,6 @@
     {
       "type": "paragraph",
       "text": "So, the next time you find yourself grumbling about rising school fees or uninspired curricula, remember: the power to reshape education might be right in your own backyard. Community microschools aren't just financially savvy; they're a revolution in learning, tailor-made for the vibrant tapestry of Indian society. Are you ready to join the movement?"
-    },
-    {
-      "type": "paragraph",
-      "text": "Image credits: The Economic Times"
     }
   ]
 }

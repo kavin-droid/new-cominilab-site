@@ -138,7 +138,6 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
 .bl-video-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 76px; height: 56px; background: #ff0033; color: #fff; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: translate 0.18s var(--ease-pop), box-shadow 0.18s ease; }
 .bl-video-poster:hover .bl-video-play { translate: -50% calc(-50% - 2px); }
 .bl-video-poster:active .bl-video-play { translate: calc(-50% + 3px) calc(-50% + 3px); box-shadow: 1px 1px 0 var(--ink); }
-.bl-video-tag { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; background: var(--paper); border: 1.5px solid var(--line); font-size: 0.85rem; font-weight: 700; color: var(--ink); }
 .bl-video-poster:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .bl-card-pic:empty { aspect-ratio: 4 / 3; }
 
@@ -171,3 +170,8 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
   .bl-cta-art { display: none; }
   .bl-cta-title { font-size: 1.8rem; }
 }
+
+/* an image's credit (owner, 30 Nov): small and grey under the picture */
+.bl-credit { margin: 10px 2px 0; font-size: 0.82rem; line-height: 1.4; color: var(--ink-muted); }
+.bl-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bl-credit a:hover { color: var(--ink-soft); }
