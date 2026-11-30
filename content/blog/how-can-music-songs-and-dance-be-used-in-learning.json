@@ -15,7 +15,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Think about it. The patterns in music mirror the patterns in math. Counting beats is like counting numbers. Musical notes are fractions waiting to be grasped. The symmetry in classical Indian dances? That's geometry in motion. By bringing music and dance into math lessons, we can transform the abstract into something tangible, something our minds can naturally grasp."
+      "text": "Think about it. The patterns in music mirror the patterns in math. Counting beats is like counting numbers. Musical notes are fractions waiting to be grasped. The [symmetry in classical Indian dances](https://www.deccanherald.com/india/bharatnatyam-dialogue-dance-mathematics-2551019)? That's geometry in motion. By bringing music and dance into math lessons, we can transform the abstract into something tangible, something our minds can naturally grasp."
     },
     {
       "type": "embed",
@@ -31,24 +31,15 @@
       "text": "For parents and families exploring alternative learning paths like homeschooling, integrating music, songs, and dance into the curriculum can be a delightful and effective strategy. Here are some simple yet powerful ways to bring this idea to life:"
     },
     {
-      "type": "paragraph",
-      "text": "1. Math Rhythms: Use the beat patterns in music to explain basic math concepts. A simple tabla rhythm can teach fractions – one beat is a whole, half beats are halves, and so on."
-    },
-    {
-      "type": "paragraph",
-      "text": "2. Dance Storytelling: Encourage learning about historical events and figures through classical dance forms like Kathakali, known for its elaborate costumes and expressive storytelling. Imagine exploring the Mahabharata or Ramayana through dance!"
-    },
-    {
-      "type": "paragraph",
-      "text": "3. Song Linguistics: Incorporate regional folk songs to enhance vocabulary and linguistic skills in various Indian languages. Songs make learning new words, idioms, and expressions fun."
-    },
-    {
-      "type": "paragraph",
-      "text": "4. Nature's Symphony: Use songs celebrating nature and the environment to instill a sense of ecological awareness and responsibility. Many Indian folk songs are gentle yet powerful odes to our planet's beauty."
-    },
-    {
-      "type": "paragraph",
-      "text": "5. Cultural Kaleidoscope: Foster an appreciation for India's diverse cultural heritage by introducing children to the wide array of Indian musical and dance traditions, from Bharatanatyam to Bhangra."
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Math Rhythms: Use the beat [patterns in music to explain basic math](https://www.youtube.com/watch?v=-Q5qR3Noz0M&ab_channel=ehow) concepts. A simple tabla rhythm can teach fractions – one beat is a whole, half beats are halves, and so on.",
+        "Dance Storytelling: Encourage learning about historical events and figures through classical dance forms like [Kathakali](https://www.youtube.com/watch?app=desktop&v=L7J9OdLC_vo), known for its elaborate costumes and expressive storytelling. Imagine exploring the Mahabharata or Ramayana through dance!",
+        "Song Linguistics: Incorporate regional folk songs to enhance vocabulary and linguistic skills in various Indian languages. Songs make learning new words, idioms, and expressions fun.",
+        "Nature's Symphony: Use songs celebrating nature and the environment to instill a sense of ecological awareness and responsibility. Many Indian folk songs are gentle yet powerful odes to our planet's beauty.",
+        "Cultural Kaleidoscope: Foster an appreciation for India's diverse cultural heritage by introducing children to the wide array of Indian musical and dance traditions, from Bharatanatyam to Bhangra."
+      ]
     },
     {
       "type": "paragraph",

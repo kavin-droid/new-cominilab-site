@@ -1,11 +1,15 @@
+/** Text fields (paragraph, heading, list items, quote, cite) may carry inline marks: [words](href), **bold**, _italic_
+ *  (lib/blog/inline.ts). */
 export type BlogBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; level: 2 | 3 | 4; text: string }
   | { type: "list"; ordered: boolean; items: string[] }
-  | { type: "quote"; text: string }
+  /** A person's own words. Paragraphs are split by a blank line; cite names who said it, when the post does. */
+  | { type: "quote"; text: string; cite?: string }
   /** gone: the video was taken off YouTube (checked 2026-11-30), so the post shows nothing in its place */
   | { type: "embed"; embedType: "youtube"; url: string; gone?: boolean }
-  | { type: "image"; src: string; alt: string };
+  /** caption: the line the original post set under the picture */
+  | { type: "image"; src: string; alt: string; caption?: string };
 
 export type BlogPost = {
   slug: string;

@@ -11,7 +11,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Miles away, in a classroom, a similar scene unfolds. A teacher moves mechanically through standardized material, focused on test scores and grade averages. Thirty unique minds sit before her, but what exists in the system's eyes are just data points to be measured and tracked. The student, like our patient, has vanished."
+      "text": "Miles away, in a classroom, a similar scene unfolds. A teacher moves mechanically through standardized material, focused on test scores and grade averages. Thirty unique minds sit before her, but what exists in the system's eyes are just data points to be measured and tracked. **The student, like our patient, has vanished**."
     },
     {
       "type": "paragraph",
@@ -19,7 +19,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The Tyranny of Metrics"
+      "text": "**The Tyranny of Metrics**"
     },
     {
       "type": "paragraph",
@@ -36,7 +36,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Standardization Gone Wrong"
+      "text": "**Standardization Gone Wrong**"
     },
     {
       "type": "paragraph",
@@ -44,15 +44,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Just as the US Air Force discovered in the 1940s that their standardized cockpit fit exactly zero of their pilots perfectly, our standardized approaches to healthcare and education fit no one perfectly. As Todd Rose points out in \"The End of Average,\" designing for the average means designing for no one."
+      "text": "Just as the US Air Force discovered in the 1940s that their [standardized cockpit fit exactly zero of their pilots perfectly](https://blog.comini.in/p/how-can-we-personalize-learning), our standardized approaches to healthcare and education fit no one perfectly. As Todd Rose points out in \"The End of Average,\" designing for the average means designing for no one."
     },
     {
       "type": "paragraph",
-      "text": "The Business of Caring"
+      "text": "**The Business of Caring**"
     },
     {
       "type": "paragraph",
-      "text": "Making matters worse, both sectors have become big business. When profit enters the equation, those measurable outcomes take on even more importance – they become tied to revenue. Hospitals optimize for billable procedures rather than patient wellbeing. Schools focus on test scores that attract funding rather than genuine learning.\n\nThe Knowledge Gap"
+      "text": "Making matters worse, both sectors have become big business. When profit enters the equation, those measurable outcomes take on even more importance – they become tied to revenue. Hospitals optimize for billable procedures rather than patient wellbeing. Schools focus on test scores that attract funding rather than genuine learning."
+    },
+    {
+      "type": "paragraph",
+      "text": "**The Knowledge Gap**"
     },
     {
       "type": "paragraph",
@@ -60,7 +64,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This information asymmetry creates a perfect storm for over-servicing. More medications, more diagnostic tests, more coaching classes for ever-younger children – all justified under the banner of \"better safe than sorry.\" The business model thrives on this uncertainty. After all, what parent wouldn't want to give their child every possible advantage? What patient wouldn't want to rule out every possible condition?"
+      "text": "This information asymmetry creates a perfect storm for over-servicing. **More medications, more diagnostic tests, more coaching classes for ever-younger children – all justified under the banner of \"better safe than sorry.\"** The business model thrives on this uncertainty. After all, what parent wouldn't want to give their child every possible advantage? What patient wouldn't want to rule out every possible condition?"
     },
     {
       "type": "embed",
@@ -77,7 +81,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The Way Forward"
+      "text": "**The Way Forward**"
     },
     {
       "type": "paragraph",
@@ -96,7 +100,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The Path to Change"
+      "text": "**The Path to Change**"
     },
     {
       "type": "paragraph",
@@ -104,7 +108,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This is where we need a radical rethinking of how we fund innovation in these crucial sectors. We need new models where deeply interested people come together to fund and drive change from the ground up. Take ApniPathshala, for instance – they're creating learning pods where children can engage in truly self-directed learning, leveraging the vast resources available online while providing the human guidance and community support essential for real learning."
+      "text": "This is where we need a radical rethinking of how we fund innovation in these crucial sectors. We need new models where deeply interested people come together to fund and drive change from the ground up. Take [ApniPathshala](https://www.apnipathshala.org/), for instance – they're creating **learning pods where children can engage in truly self-directed learning**, leveraging the vast resources available online while providing the human guidance and community support essential for real learning."
     },
     {
       "type": "paragraph",
@@ -116,7 +120,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The way forward lies in open-source initiatives, crowdfunded projects, and collaborative efforts that prioritize human outcomes over institutional metrics. We can build regional adaptations of what works, share knowledge freely, and create networks of care and learning that serve communities rather than shareholders. There already are a few promising initiatives to fund such ideas. We need many more."
+      "text": "The way forward lies in **open-source initiatives, crowdfunded projects, and collaborative efforts** that prioritize human outcomes over institutional metrics. We can build regional adaptations of what works, share knowledge freely, and create networks of care and learning that serve communities rather than shareholders. There already are a few [promising initiatives to fund such ideas](https://floss.fund/). We need many more."
     },
     {
       "type": "paragraph",
@@ -128,7 +132,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Interested in being part of this change? Get in touch with us. Yes, it's a challenge – entrenched systems always are. But few challenges are more worthy of our time and effort than reimagining how we care for and educate our communities.\n\nInterested? Please reach out to us!"
+      "text": "Interested in being part of this change? Get in touch with us. Yes, it's a challenge – entrenched systems always are. But few challenges are more worthy of our time and effort than reimagining how we care for and educate our communities."
+    },
+    {
+      "type": "paragraph",
+      "text": "Interested? Please [reach out to us](https://forms.gle/KdWK8zzsuad9GTqWA)!"
     }
   ]
 }

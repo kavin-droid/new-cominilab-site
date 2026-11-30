@@ -5,6 +5,7 @@ import CominiLabLayout from "../../_lab/layout";
 import BlogPost from "../../_lab/blog/post";
 import { getAllBlogSlugs, getBlogPost } from "@/lib/blog/data";
 import { withShare } from "@/lib/lab/meta";
+import { inlineText } from "@/lib/blog/inline";
 
 export const dynamicParams = false;
 
@@ -19,7 +20,7 @@ function excerpt(slug: string): string | undefined {
   if (post.dek) return post.dek;
   const first = post.body.find((b) => b.type === "paragraph");
   if (!first || first.type !== "paragraph") return undefined;
-  const t = first.text.trim();
+  const t = inlineText(first.text).trim();
   return t.length <= 160 ? t : `${t.slice(0, t.lastIndexOf(" ", 157))}...`;
 }
 

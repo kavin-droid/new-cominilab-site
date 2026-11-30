@@ -23,7 +23,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Private schools have rushed to fill the gap, catering to every budget level imaginable. But here's the kicker – they're often plagued by the same issues. When profit becomes the primary motivator, we see a predictable pattern emerge: fees spiral upwards while educators, treated as mere cost centers, get the short end of the stick. The end result? Sky-high fees and rock-bottom satisfaction. It's a staggering outcome, especially in an era where world-class educational resources are freely available online."
+      "text": "Private schools have rushed to fill the gap, catering to every budget level imaginable. But here's the kicker – they're often plagued by the same issues. When profit becomes the primary motivator, we see a predictable pattern emerge: [fees spiral upwards](https://www.newindianexpress.com/states/karnataka/2024/Mar/24/parents-say-private-school-fees-up-by-30-in-karnataka-struggle-to-cope) while educators, treated as mere cost centers, get the short end of the stick. The end result? **Sky-high fees and rock-bottom satisfaction**. It's a staggering outcome, especially in an era where world-class educational resources are freely available online."
     },
     {
       "type": "paragraph",
@@ -31,55 +31,37 @@
     },
     {
       "type": "paragraph",
-      "text": "Now, you might be thinking, \"Wait a minute, I'm already stretched thin!\" But hear me out. Time and time again, research shows that the single greatest determinant of learning isn't what you're studying, but why and how you're inspired to learn. And who better to model that passion and curiosity than parents and community members?"
+      "text": "Now, you might be thinking, \"Wait a minute, I'm already stretched thin!\" But hear me out. Time and time again, research shows that the single greatest determinant of learning isn't what you're studying, but why and how you're inspired to learn. And [who better to model that passion and curiosity than parents](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3020099/) and community members?"
     },
     {
       "type": "paragraph",
       "text": "Imagine a school where:"
     },
     {
-      "type": "paragraph",
-      "text": "1. Curriculum is tailored to local needs and interests"
-    },
-    {
-      "type": "paragraph",
-      "text": "2. Class sizes are small, allowing for personalized attention"
-    },
-    {
-      "type": "paragraph",
-      "text": "3. Resources are pooled, reducing individual financial burden"
-    },
-    {
-      "type": "paragraph",
-      "text": "4. Technology is leveraged to access global expertise"
-    },
-    {
-      "type": "paragraph",
-      "text": "5. Learning extends beyond classroom walls into the community"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Curriculum is tailored to local needs and interests",
+        "Class sizes are small, allowing for personalized attention",
+        "Resources are pooled, reducing individual financial burden",
+        "Technology is leveraged to access global expertise",
+        "Learning extends beyond classroom walls into the community"
+      ]
     },
     {
       "type": "paragraph",
       "text": "Here are some concrete steps to get started:"
     },
     {
-      "type": "paragraph",
-      "text": "1. Form a parent committee to explore microschool options"
-    },
-    {
-      "type": "paragraph",
-      "text": "2. Identify potential spaces in your community (community centers, unused office spaces)"
-    },
-    {
-      "type": "paragraph",
-      "text": "3. Reach out to local educators interested in alternative models"
-    },
-    {
-      "type": "paragraph",
-      "text": "4. Research online resources and curricula that align with your vision"
-    },
-    {
-      "type": "paragraph",
-      "text": "5. Start small – perhaps with a weekend enrichment program to test the waters"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Form a parent committee to explore microschool options",
+        "Identify potential spaces in your community (community centers, unused office spaces)",
+        "Reach out to local educators interested in alternative models",
+        "Research online resources and curricula that align with your vision",
+        "Start small – perhaps with a weekend enrichment program to test the waters"
+      ]
     },
     {
       "type": "paragraph",

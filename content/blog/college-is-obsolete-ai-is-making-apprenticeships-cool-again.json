@@ -11,7 +11,7 @@
   "body": [
     {
       "type": "paragraph",
-      "text": "I love listening to the Bhagavad Gita. Especially this particular rendition. There's something wonderful about the rhythm, the precision of Sanskrit, and the fact that the way these have been recited has likely not changed in two thousand years. I barely understand Sanskrit, but listening to this over the years has made me pick up some. I've often thought it would be far easier to pick up if I could read along with minimal effort: an auto-scroll of verse, transliteration, translation interpretation. I've just never gotten around to doing it. Until now. It took us half a day to put this together with AI. And remarkably, AI can handle all aspects of it: site building, design, translations, transliterations, verse timestamping (a bit wonky currently), interpretations. Curmudgeons will say, oh it's just mashing up what's available. To that, I say, that's 95% of creativity and invention. And we are just two years in."
+      "text": "I love listening to the Bhagavad Gita. Especially this particular rendition. There's something wonderful about the rhythm, the [precision of Sanskrit](https://en.wikipedia.org/wiki/Bhagavad_Gita#Structure), and the fact that the way these have been recited has likely [not changed](https://archive.org/details/TheBhagavadGitaByEdgertonFranklinClark/page/n7/mode/2up) in two thousand years. I barely understand Sanskrit, but listening to this over the years has made me pick up some. I've often thought it would be far easier to pick up if I could read along with minimal effort: an auto-scroll of verse, transliteration, translation interpretation. I've just never gotten around to doing it. Until now. It took us [half a day to put this together](https://bhagavad-gita-iota.vercel.app/) with AI. And remarkably, AI can handle all aspects of it: site building, design, translations, transliterations, verse timestamping (a bit wonky currently), interpretations. Curmudgeons will say, oh it's just mashing up what's available. To that, I say, that's 95% of creativity and invention. And we are just two years in."
     },
     {
       "type": "paragraph",
@@ -32,7 +32,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Worse, conventional education actively defeats self-learning and autonomy through its hidden curriculum. What's the hidden curriculum? It's the unwritten, unspoken lessons schools teach alongside their official content:"
+      "text": "Worse, conventional education actively defeats self-learning and autonomy through its [hidden curriculum](https://varthana.com/school/hidden-curriculum-the-unspoken-messages-students-learn-in-school/). What's the hidden curriculum? It's the unwritten, unspoken lessons schools teach alongside their official content:"
     },
     {
       "type": "list",
@@ -56,7 +56,7 @@
     },
     {
       "type": "paragraph",
-      "text": "For most of human history, we didn't learn this way. We learned through apprenticeships—direct immersion in communities of practice where novices worked alongside experts, gradually taking on more responsibility as their skills grew. This wasn't just for manual trades; it was how people learned everything from medicine to law to commerce."
+      "text": "For most of human history, [we didn't learn this way](https://www.britannica.com/topic/apprenticeship). We learned through apprenticeships—direct immersion in communities of practice where novices worked alongside experts, gradually taking on more responsibility as their skills grew. This wasn't just for manual trades; it was how people learned everything from medicine to law to commerce."
     },
     {
       "type": "paragraph",
@@ -88,7 +88,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In the 1980s, researchers like Collins, Brown, and Newman developed a framework called \"cognitive apprenticeship\" to bridge this gap. They recognized that while traditional apprenticeships worked well for visible skills (carpentry, cooking), modern knowledge work involved invisible thinking processes that apprentices couldn't observe directly."
+      "text": "In the 1980s, researchers like Collins, Brown, and Newman developed a framework called \"[cognitive apprenticeship](https://www.aft.org/ae/winter1991/collins_brown_holum)\" to bridge this gap. They recognized that while traditional apprenticeships worked well for visible skills (carpentry, cooking), modern knowledge work involved invisible thinking processes that apprentices couldn't observe directly."
     },
     {
       "type": "paragraph",
@@ -107,7 +107,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This framework was revolutionary in theory but difficult to implement at scale. It required close relationships between masters and apprentices, substantial time for dialogue, and experts who could articulate their tacit knowledge. Most educational institutions couldn't provide these conditions."
+      "text": "This framework was revolutionary in theory but difficult to implement at scale. It required close relationships between masters and apprentices, substantial time for dialogue, and experts who could articulate their tacit knowledge. [Most educational institutions couldn't provide these conditions.](https://www.teachingtimes.com/what-is-cognitive-apprenticeship-and-how-does-it-make-thinking-visible/)"
     },
     {
       "type": "paragraph",
@@ -139,10 +139,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Externalizing expert thinking: AI can help experts articulate their tacit knowledge by suggesting analogies, identifying patterns in their work, and translating complex ideas into simpler language. A thermal engineer can use AI to translate technical concepts about passive cooling systems into explanations a newbie can immediately grasp and apply when designing clay refrigerators for rural homes without electricity.",
-        "Scaffolding for novices: AI can provide just-in-time support that gradually fades as learners develop proficiency, mimicking the natural scaffolding that occurs in traditional apprenticeships. When testing different evaporative cooling materials, AI can initially provide step-by-step guidance on measurement protocols, gradually reducing prompts as the apprentice gains confidence.",
-        "Connecting domains: AI can help learners see connections between their existing knowledge and new contexts, facilitating transfer in ways that siloed education rarely achieves. An apprentice might see how principles of thermodynamics apply both to the cooling panels they're designing and to urban heat island mitigation strategies for Mumbai neighborhoods.",
-        "Providing deliberate practice: AI can generate infinite variations of challenges tailored to a learner's current capacity, creating the conditions for deliberate practice that builds expertise. AI can generate customized design challenges for cooling solutions at different price points based on the apprentice's growing understanding of materials and airflow dynamics."
+        "**Externalizing expert thinking:** AI can help experts articulate their tacit knowledge by suggesting analogies, identifying patterns in their work, and translating complex ideas into simpler language. _A thermal engineer can use AI to translate technical concepts about passive cooling systems into explanations a newbie can immediately grasp and apply when designing clay refrigerators for rural homes without electricity._",
+        "**Scaffolding for novices:** AI can provide just-in-time support that gradually fades as learners develop proficiency, mimicking the natural scaffolding that occurs in traditional apprenticeships. _When testing different evaporative cooling materials, AI can initially provide step-by-step guidance on measurement protocols, gradually reducing prompts as the apprentice gains confidence._",
+        "**Connecting domains:** AI can help learners see connections between their existing knowledge and new contexts, facilitating transfer in ways that siloed education rarely achieves. _An apprentice might see how principles of thermodynamics apply both to the cooling panels they're designing and to urban heat island mitigation strategies for Mumbai neighborhoods._",
+        "**Providing deliberate practice:** AI can generate infinite variations of challenges tailored to a learner's current capacity, creating the conditions for deliberate practice that builds expertise. _AI can generate customized design challenges for cooling solutions at different price points based on the apprentice's growing understanding of materials and airflow dynamics._"
       ]
     },
     {
@@ -151,7 +151,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The result is a new kind of apprenticeship that combines the best of traditional learning-by-doing with the scalability of modern technology. We're not replacing human mentors—we're extending their reach and impact."
+      "text": "The result is a new kind of apprenticeship that combines the best of traditional learning-by-doing with the scalability of modern technology. **We're not replacing human mentors—we're extending their reach and impact.**"
     },
     {
       "type": "paragraph",
@@ -165,10 +165,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Coding bootcamps partnered with industry mentors outperforming a vast number four-year computer science degrees (at least in India)",
+        "[Coding bootcamps](https://www.forbes.com/advisor/education/bootcamps/coding-bootcamp-statistics/) partnered with industry mentors outperforming a vast number four-year computer science degrees (at least in India)",
         "YouTube creators with millions of students teaching everything from mathematics to music",
         "Professional communities on platforms like Discord becoming de facto learning environments",
-        "Companies like Google and IBM dropping degree requirements in favor of skills-based hiring"
+        "Companies like Google and IBM [dropping degree requirements](https://www.cnbc.com/2024/03/22/1-in-3-companies-are-ditching-college-degree-requirements-for-salaried-jobs.html) in favor of skills-based hiring"
       ]
     },
     {
@@ -205,11 +205,11 @@
     },
     {
       "type": "paragraph",
-      "text": "The boundaries between \"student\" and \"professional\" blur when contributions are valued based on quality rather than the contributor's age or credentials. Young people can make meaningful contributions to fields they care about years before they would complete a traditional education path."
+      "text": "The boundaries between \"student\" and \"professional\" blur when contributions are valued based on quality rather than the contributor's age or credentials. Young people can make meaningful contributions to fields they care about years [before they would complete a traditional education path](https://www.techforgood.net/thoughtleadership/harnessing-ai-in-education-bridging-gaps-building-futures)."
     },
     {
       "type": "paragraph",
-      "text": "We must also intentionally design for community. While apprenticeships naturally embed learners in professional communities, we need to nurture peer relationships too. Learning isn't just cognitive—it's deeply social and most enjoyable when done with the right group. The best parts of college aren't lectures or exams, but the relationships and shared discoveries with people you connect with. This doesn't require formal institutions; it requires thoughtful community building around shared interests and challenges. When young people tackle real problems together, they forge bonds that educational institutions often claim credit for but don't actually create. In our connected apprenticeship model, these communities form organically around meaningful work, with AI helping match peers with complementary skills and interests."
+      "text": "We must also intentionally design for **community**. While apprenticeships naturally embed learners in professional communities, we need to nurture peer relationships too. Learning isn't just cognitive—it's deeply social and most enjoyable when done with the right group. The best parts of college aren't lectures or exams, but the relationships and shared discoveries with people you connect with. This doesn't require formal institutions; it requires thoughtful community building around shared interests and challenges. When young people tackle real problems together, they forge bonds that educational institutions often claim credit for but don't actually create. In our connected apprenticeship model, these communities form organically around meaningful work, with AI helping match peers with complementary skills and interests."
     },
     {
       "type": "paragraph",
@@ -226,11 +226,11 @@
     },
     {
       "type": "paragraph",
-      "text": "In the Renaissance, teenage apprentices created works we now consider masterpieces. Mozart composed his first symphony at age eight while apprenticing under his father. The Wright brothers built a modestly successful printing business as teenagers with no formal technical education before revolutionizing aviation."
+      "text": "In the Renaissance, teenage apprentices created works we now consider masterpieces. [Mozart](https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart?variant=zh-cn) composed his first symphony at age eight while apprenticing under his father. The [Wright brothers](https://en.wikipedia.org/wiki/Wright_brothers) built a modestly successful printing business as teenagers with no formal technical education before revolutionizing aviation."
     },
     {
       "type": "paragraph",
-      "text": "Increasing technological complexity made apprenticeship impractical at scale and lengthened schooling. As fields like medicine, engineering, and science grew more sophisticated, the knowledge required to practice them expanded beyond what could be efficiently transmitted through direct mentorship. Medical training evolved from apprenticeships lasting a few years to over a decade of formal education. However, AI can now digest that complexity and reverse this trend. For instance, an aspiring prosthetics designer can now use AI to rapidly understand complex materials science data that would have previously required years of specialized education, allowing them to focus on creative design solutions immediately."
+      "text": "**Increasing technological complexity made apprenticeship impractical at scale and lengthened schooling.** As fields like medicine, engineering, and science grew more sophisticated, the knowledge required to practice them expanded beyond what could be efficiently transmitted through direct mentorship. Medical training evolved from apprenticeships lasting a few years to over a decade of formal education. However, **AI can now digest that complexity and reverse this trend.** For instance, an aspiring prosthetics designer can now use AI to rapidly understand complex materials science data that would have previously required years of specialized education, allowing them to focus on creative design solutions immediately."
     },
     {
       "type": "paragraph",
@@ -250,7 +250,7 @@
     },
     {
       "type": "paragraph",
-      "text": "While the headline-grabbing stories might be about exceptional prodigies, this apprenticeship model isn't just for future billionaires or rare geniuses. It's for everyone. Each person has unique potential that standardized education often fails to nurture. One student might discover they have a gift for designing intuitive solutions that help elderly residents navigate the chaotic, dense urban landscape of Indian cities. Another might find meaning in applying technology to traditional agricultural practices, creating sensor networks that optimize water usage while preserving indigenous crop varieties—a project we're currently developing with a few bright college students in rural Telangana."
+      "text": "While the headline-grabbing stories might be about exceptional prodigies, this apprenticeship model isn't just for future billionaires or rare geniuses. It's for everyone. Each person has **unique potential that standardized education often fails to nurture**. One student might discover they have a gift for designing intuitive solutions that help elderly residents navigate the chaotic, dense urban landscape of Indian cities. Another might find meaning in applying technology to traditional agricultural practices, creating sensor networks that optimize water usage while preserving indigenous crop varieties—a project we're currently developing with a few bright college students in rural Telangana."
     },
     {
       "type": "paragraph",
@@ -263,7 +263,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Our current educational model is essentially a conveyor belt: standardized, sequential, and designed for efficiency rather than effectiveness. Students move along at a predetermined pace, receiving the same inputs regardless of their interests or aptitudes, until they reach the end and receive a stamp of completion."
+      "text": "Our current [educational model is essentially a conveyor belt](https://writeofpassage.com/blog/childhood-is-a-conveyor-belt): standardized, sequential, and designed for efficiency rather than effectiveness. Students move along at a predetermined pace, receiving the same inputs regardless of their interests or aptitudes, until they reach the end and receive a stamp of completion."
     },
     {
       "type": "paragraph",
@@ -271,15 +271,15 @@
     },
     {
       "type": "paragraph",
-      "text": "This exploration model recognizes that learning isn't linear. It's messy, interconnected, and driven by curiosity and purpose. It acknowledges that expertise develops not through memorization but through progressive participation in authentic practices."
+      "text": "This exploration model recognizes that **learning isn't linear. It's messy, interconnected**, and driven by curiosity and purpose. It acknowledges that expertise develops not through memorization but through progressive participation in authentic practices."
     },
     {
       "type": "paragraph",
-      "text": "Most importantly, it restores meaning to education by embedding it in contexts that matter. When a young person can see the direct impact of their learning on problems they care about, motivation becomes intrinsic rather than imposed."
+      "text": "Most importantly, it **restores meaning to education by embedding it in contexts that matter**. When a young person can see the direct impact of their learning on problems they care about, motivation becomes intrinsic rather than imposed."
     },
     {
       "type": "paragraph",
-      "text": "The most profound transformation might not be about what we learn or how we learn—but about why we learn and do."
+      "text": "The most profound transformation might not be about what we learn or how we learn—but about [why we learn and do](https://www.youtube.com/watch?v=ssZZJ5ArWLo)."
     },
     {
       "type": "paragraph",
@@ -292,11 +292,11 @@
     },
     {
       "type": "paragraph",
-      "text": "We are going to pilot a version of this where we provide bright young talent from across India, especially rural India training and internships with companies we are in touch with. We use real-world work on such projects, open-source initiatives, research projects in cutting edge AI and ML, and startup experiments. In the early days we will work with interns who are in their 1st, 2nd, or 3rd year in college. We'll probably move to a model where they can even join us directly after 12th. We strongly believe there are more Vaibhav Suryavanshis waiting to be unearthed across domains. Let's do this together!"
+      "text": "We are going to pilot a version of this where we provide bright young talent from across India, especially rural India training and internships with companies we are in touch with. We use real-world work on such projects, open-source initiatives, research projects in cutting edge AI and ML, and startup experiments. In the early days we will work with interns who are in their 1st, 2nd, or 3rd year in college. We'll probably move to a model where they can even join us directly after 12th. We strongly believe there are more [Vaibhav Suryavanshis](https://www.espncricinfo.com/story/ipl-2025-who-is-vaibhav-suryavanshi-the-14-year-old-who-plays-for-rajasthan-royals-1483542) waiting to be unearthed across domains. **Let's do this together!**"
     },
     {
       "type": "paragraph",
-      "text": "Please fill out this form if you are interested in either an apprenticeship or mentoring or taking on apprentices."
+      "text": "**Please** [**fill out this form**](https://forms.gle/7N4iNwXZVAuQGC5P8) **if you are interested in either an apprenticeship or mentoring or taking on apprentices.**"
     },
     {
       "type": "paragraph",

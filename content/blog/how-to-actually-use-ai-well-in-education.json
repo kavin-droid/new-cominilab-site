@@ -11,11 +11,11 @@
     },
     {
       "type": "paragraph",
-      "text": "The Fundamental Theorem of Calculus: ∫ₐᵇ f(x) dx = F(b) - F(a), where F is an antiderivative of f."
+      "text": "[The Fundamental Theorem of Calculus](https://youtu.be/9_3mbfchlQE?si=RuHcN_sOGWExT8QJ): **∫ₐᵇ f(x) dx = F(b) - F(a)**, where F is an antiderivative of f."
     },
     {
       "type": "paragraph",
-      "text": "The Ideal Gas Law in Chemistry: PV = nRT, where P is pressure, V is volume, n is the number of moles, R is the universal gas constant, and T is temperature."
+      "text": "[The Ideal Gas Law in Chemistry](https://www.youtube.com/watch?v=BxUS1K7xu30&ab_channel=CrashCourse): **PV = nRT**, where P is pressure, V is volume, n is the number of moles, R is the universal gas constant, and T is temperature."
     },
     {
       "type": "paragraph",
@@ -34,7 +34,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Here, see for yourself how this approach can breathe life into some ideas"
+      "text": "**Here, see for yourself how this approach can breathe life into some ideas**"
     },
     {
       "type": "paragraph",
@@ -42,7 +42,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Can you imagine a world without calculus? Where mathematicians and scientists struggled to solve complex problems involving rates of change and accumulation? It was like trying to put together a puzzle without having all the pieces. But then, in the 17th century, two brilliant minds, Isaac Newton and Gottfried Wilhelm Leibniz, independently discovered something groundbreaking."
+      "text": "Can you imagine a world without calculus? Where mathematicians and scientists struggled to solve complex problems involving rates of change and accumulation? It was like trying to put together a puzzle without having all the pieces. But then, in the 17th century, two brilliant minds, [Isaac Newton and Gottfried Wilhelm Leibniz](https://www.youtube.com/watch?v=9UKGPOwR-iw), independently discovered [something groundbreaking](https://www.youtube.com/watch?v=axZTv5YJssA)."
     },
     {
       "type": "paragraph",
@@ -50,7 +50,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Now, here's where it gets really exciting. The FTC is like a bridge that connects differentiation and integration, two seemingly separate concepts. It tells us that the area under a curve between two points is equal to the difference in the antiderivative evaluated at those points. This is a game-changer because it allows us to solve a wide range of problems that were once considered incredibly difficult."
+      "text": "Now, here's where it gets really exciting. The [FTC is like a bridge that connects differentiation and integration](https://www.youtube.com/watch?v=WUvTyaaNkzM), two seemingly separate concepts. It tells us that the area under a curve between two points is equal to the difference in the antiderivative evaluated at those points. This is a game-changer because it allows us to solve a wide range of problems that were once considered incredibly difficult."
     },
     {
       "type": "paragraph",
@@ -66,11 +66,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Now, let's explore the other idea"
+      "text": "**Now, let's explore the other idea**"
     },
     {
       "type": "paragraph",
-      "text": "Get ready to dive into something truly fascinating in chemistry - the Ideal Gas Law! This fundamental equation, first introduced by Benoît Paul Émile Clapeyron in 1834, is like a magic wand that helps us understand the behavior of gases under different conditions."
+      "text": "Get ready to dive into something truly fascinating in chemistry - the Ideal Gas Law! This fundamental equation, first introduced by [Benoît Paul Émile Clapeyron](https://en.wikipedia.org/wiki/%C3%89mile_Clapeyron) in 1834, is like a magic wand that helps us understand the behavior of gases under different conditions."
     },
     {
       "type": "paragraph",
@@ -102,15 +102,15 @@
     },
     {
       "type": "paragraph",
-      "text": "The Fundamental Theorem of Calculus and the Ideal Gas Law are just two examples of how AI can be effectively used in education to make seemingly dry and opaque concepts come alive. By answering thought-provoking questions and weaving engaging stories around these equations, AI can captivate students' minds and foster a genuine interest in learning. As Ethan Mollick, a professor at the Wharton School, University of Pennsylvania, emphasizes, AI has the potential to revolutionize education by automating tasks, providing personalized feedback, and adapting to individual learning styles."
+      "text": "The Fundamental Theorem of Calculus and the Ideal Gas Law are just two examples of how AI can be effectively used in education to make seemingly dry and opaque concepts come alive. By answering thought-provoking questions and weaving engaging stories around these equations, AI can captivate students' minds and foster a genuine interest in learning. As [Ethan Mollick](https://mgmt.wharton.upenn.edu/profile/emollick/), a professor at the Wharton School, University of Pennsylvania, emphasizes, AI has the potential to revolutionize education by automating tasks, providing personalized feedback, and adapting to individual learning styles."
     },
     {
       "type": "paragraph",
-      "text": "Here are some specific strategies:"
+      "text": "**Here are some specific strategies:**"
     },
     {
       "type": "paragraph",
-      "text": "Strategy 1: Using AI to provide Many Varied Examples"
+      "text": "**Strategy 1: Using AI to provide Many Varied Examples**"
     },
     {
       "type": "paragraph",
@@ -118,7 +118,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Strategy 2: Using AI to provide multiple explanations"
+      "text": "**Strategy 2: Using AI to provide multiple explanations**"
     },
     {
       "type": "paragraph",
@@ -126,7 +126,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Strategy 3: Using AI to develop Low Stakes tests"
+      "text": "**Strategy 3: Using AI to develop Low Stakes tests**"
     },
     {
       "type": "paragraph",
@@ -134,35 +134,23 @@
     },
     {
       "type": "paragraph",
-      "text": "Some other methods include using AI as,"
+      "text": "**Some other methods include using AI as,**"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Mentor who provides feedback",
+        "Tutor providing direct instruction",
+        "Coach who helps increase metacognition",
+        "Teammate who helps increase collaborative intelligence",
+        "Student - we learn better when teaching others when AI acts as a student, kids can explain that topic and in turn develop a long lasting memory on that topic.",
+        "Simulator: Creating opportunities for practice."
+      ]
     },
     {
       "type": "paragraph",
-      "text": "1. Mentor who provides feedback"
-    },
-    {
-      "type": "paragraph",
-      "text": "2. Tutor providing direct instruction"
-    },
-    {
-      "type": "paragraph",
-      "text": "3. Coach who helps increase metacognition"
-    },
-    {
-      "type": "paragraph",
-      "text": "4. Teammate who helps increase collaborative intelligence"
-    },
-    {
-      "type": "paragraph",
-      "text": "5. Student - we learn better when teaching others when AI acts as a student, kids can explain that topic and in turn develop a long lasting memory on that topic."
-    },
-    {
-      "type": "paragraph",
-      "text": "6. Simulator: Creating opportunities for practice."
-    },
-    {
-      "type": "paragraph",
-      "text": "As educators, it is our responsibility to explore and implement innovative ways to integrate AI into our educational systems, ultimately transforming the way we teach and learn."
+      "text": "As educators, it is our responsibility to explore and [implement innovative ways](https://www.oneusefulthing.org/p/assigning-ai-seven-ways-of-using) to integrate AI into our educational systems, ultimately transforming the way we teach and learn."
     }
   ]
 }

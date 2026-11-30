@@ -6,12 +6,9 @@
   "coverImage": "/images/blog/what-is-a-love-of-learning-and-how-do-you-create-it.webp",
   "body": [
     {
-      "type": "paragraph",
-      "text": "If you had always been free to learn, you would follow your natural tendency to find out as fully as possible about the things that interest you, cars or stars. We are born with what they call \"love of learning\""
-    },
-    {
-      "type": "paragraph",
-      "text": "- Grace Llewellyn"
+      "type": "quote",
+      "text": "If you had always been free to learn, you would follow your natural tendency to find out as fully as possible about the things that interest you, cars or stars. We are born with what they call \"love of learning\"",
+      "cite": "[Grace Llewellyn](https://www.naturalchild.org/articles/guest/grace_llewellyn.html)"
     },
     {
       "type": "paragraph",
@@ -23,7 +20,7 @@
     },
     {
       "type": "paragraph",
-      "text": "It turns out, for a very good reason. ‘Love of learning’ goes beyond school. It is defined as a character strength that will serve a person all their life. Children who love learning tend to take an active interest in their studies and perform well in school. Adults who love learning tend to be open and diligent workers, willing to work with others, upskill and adapt to the challenges of the workplace."
+      "text": "It turns out, for a very good reason. ‘Love of learning’ goes beyond school. It is defined as a [character strength](https://www.viacharacter.org/character-strengths/love-of-learning) that will serve a person all their life. Children who love learning tend to take an active interest in their studies and perform well in school. Adults who love learning tend to be open and diligent workers, willing to work with others, upskill and adapt to the challenges of the workplace."
     },
     {
       "type": "paragraph",
@@ -71,7 +68,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Our learning, especially as children, is heavily impacted by our environment. However, something that we frequently overlook is not whether our environment is set up for learning success;it’s whether it is actually effective."
+      "text": "Our learning, especially as children, is heavily impacted by our environment. However, something that we frequently overlook is not whether our environment is set up for learning success; it’s whether it is actually effective."
     },
     {
       "type": "paragraph",

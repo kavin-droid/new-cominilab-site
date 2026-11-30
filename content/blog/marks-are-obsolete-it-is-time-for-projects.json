@@ -7,11 +7,11 @@
   "body": [
     {
       "type": "paragraph",
-      "text": "A swarm of tiny drones hovers over the lush green rice paddies, their sensors scanning the crops below. Farmers in conical hats watch from the edge of the field, tablets in hand, as real-time data streams in. This isn't a scene from a sci-fi movie, but a real-life innovation transforming agriculture in Vietnam."
+      "text": "A swarm of tiny drones hovers over the lush green rice paddies, their sensors scanning the crops below. Farmers in conical hats watch from the edge of the field, tablets in hand, as real-time data streams in. This isn't a scene from a sci-fi movie, but a [real-life innovation transforming agriculture in Vietnam](https://hakaimagazine.com/videos-visuals/rice-farming-gets-an-ai-upgrade/)."
     },
     {
       "type": "paragraph",
-      "text": "Now, picture a classroom five thousand kilometers away. Rows of students hunched over desks, frantically scribbling answers to questions they'll likely never encounter again. That's the reality for hundreds of millions here in India. The contrast is stark, isn't it?"
+      "text": "Now, picture a classroom five thousand kilometers away. Rows of students hunched over desks, frantically scribbling answers to questions they'll likely never encounter again. **That's the reality for hundreds of millions here in India**. The contrast is stark, isn't it?"
     },
     {
       "type": "paragraph",
@@ -40,7 +40,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The pursuit of marks has become an albatross around the neck of our education system. We've trapped millions of bright young minds in a cycle of memorization and regurgitation, all for the sake of numbers on a report card. But in a world where AI can ace standardized tests, what are we really preparing our children for?"
+      "text": "The pursuit of marks has become an albatross around the neck of our education system. We've trapped millions of bright young minds in a cycle of memorization and regurgitation, all for the sake of numbers on a report card. **But in a world where AI can ace standardized tests, what are we really preparing our children for?**"
     },
     {
       "type": "paragraph",
@@ -48,7 +48,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The long-term consequences of this marks-centric approach are profound. We're raising generations of young adults who struggle to find their footing in a world that doesn't hand out grades. They've been trained to follow instructions, not to innovate; to answer questions, not to ask them."
+      "text": "The long-term consequences of this marks-centric approach are profound. We're raising generations of young adults who struggle to find their footing in a world that doesn't hand out grades. **They've been trained to follow instructions, not to innovate; to answer questions, not to ask them**."
     },
     {
       "type": "paragraph",
@@ -59,32 +59,23 @@
       "text": "Here are some concrete steps we can take to move in this direction:"
     },
     {
-      "type": "paragraph",
-      "text": "1. Implement project-based learning: Replace traditional exams with long-term projects that require research, collaboration, and real-world application of knowledge."
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Implement project-based learning: Replace traditional exams with long-term projects that require research, collaboration, and real-world application of knowledge.",
+        "Introduce micro-certifications: Break down large subjects into smaller, skill-based modules that students can master at their own pace.",
+        "Partner with local businesses and organizations: Create opportunities for students to work on real-world problems in their communities.",
+        "Emphasize soft skills: Incorporate assessments for creativity, critical thinking, and collaboration into the curriculum.",
+        "Encourage entrepreneurship: Set up school-based incubators where students can develop and launch their own projects or small businesses."
+      ]
     },
     {
       "type": "paragraph",
-      "text": "2. Introduce micro-certifications: Break down large subjects into smaller, skill-based modules that students can master at their own pace."
+      "text": "The transition won't be easy, but it's necessary. **The most valuable resource in education is the student's time**. It's time we invested that resource more wisely, allowing students to engage in meaningful work rather than endless test preparation."
     },
     {
       "type": "paragraph",
-      "text": "3. Partner with local businesses and organizations: Create opportunities for students to work on real-world problems in their communities."
-    },
-    {
-      "type": "paragraph",
-      "text": "4. Emphasize soft skills: Incorporate assessments for creativity, critical thinking, and collaboration into the curriculum."
-    },
-    {
-      "type": "paragraph",
-      "text": "5. Encourage entrepreneurship: Set up school-based incubators where students can develop and launch their own projects or small businesses."
-    },
-    {
-      "type": "paragraph",
-      "text": "The transition won't be easy, but it's necessary. The most valuable resource in education is the student's time. It's time we invested that resource more wisely, allowing students to engage in meaningful work rather than endless test preparation."
-    },
-    {
-      "type": "paragraph",
-      "text": "Farmers in Vietnam aren't transforming their industry by memorizing textbooks. They are embracing new technologies, taking risks, and learning through doing. It's time our education system did the same."
+      "text": "Farmers in Vietnam aren't transforming their industry by memorizing textbooks. They are embracing new technologies, taking risks, and **learning through doing**. It's time our education system did the same."
     },
     {
       "type": "paragraph",

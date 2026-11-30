@@ -91,7 +91,6 @@
 .bl-prose ol { list-style: decimal; }
 .bl-prose ul ul { list-style: circle; }
 .bl-prose li::marker { color: var(--teal-700); font-weight: 700; }
-.bl-prose blockquote { margin-left: 0; margin-right: 0; padding: 22px 24px; background: var(--paper-2); border: 1.5px solid var(--line); font-size: 1.25rem; line-height: 1.5; font-weight: 600; color: var(--ink); }
 .bl-frame { margin-left: 0; margin-right: 0; padding: 8px; background: var(--paper); border: 1.5px solid var(--line-soft); box-shadow: var(--press-card); }
 .bl-prose > .bl-frame { margin-top: 1.8em; margin-bottom: 0.6em; }
 .bl-frame img { width: 100%; height: auto; }
@@ -175,3 +174,28 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
 .bl-credit { margin: 10px 2px 0; font-size: 0.82rem; line-height: 1.4; color: var(--ink-muted); }
 .bl-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .bl-credit a:hover { color: var(--ink-soft); }
+
+/* links in a post (restored from the original posts, 30 Nov): the site's teal underline */
+.bl-prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--teal); transition: text-decoration-color 0.15s ease; }
+.bl-prose a:hover { text-decoration-color: var(--ink); }
+.bl-prose a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.bl-prose strong { font-weight: 700; color: var(--ink); }
+
+/* a person's own words (owner, 30 Nov): a soft-yellow note card with the hard light shadow, a big quotation mark,
+   the words in the hand font so they read as someone speaking, and who said it on a yellow note */
+.bl-prose > .bl-quote { margin: 2em 0 0.8em; }
+.bl-prose > .bl-quote + * { margin-top: 1.8em; }
+.bl-quote { position: relative; padding: 22px 22px 24px; background: var(--note-soft); border: 1.5px solid #efe4a6; box-shadow: var(--press-card); }
+.bl-quote-mark { display: block; margin-bottom: 10px; fill: var(--ink); opacity: 0.14; }
+.bl-quote blockquote { margin: 0; display: grid; gap: 0.75em; font-family: var(--font-lab-hand), "Comic Sans MS", cursive; font-size: 1.32rem; line-height: 1.45; color: var(--ink); }
+.bl-quote blockquote p { margin: 0; }
+.bl-quote-cite { display: inline-block; margin-top: 18px; padding: 6px 10px 5px; background: var(--note); font-family: var(--font-lab-hand), "Comic Sans MS", cursive; font-size: 1.15rem; line-height: 1.1; color: #111; rotate: -1.5deg; }
+@media (min-width: 768px) {
+  .bl-quote { padding: 28px 36px 30px; }
+  .bl-quote blockquote { font-size: 1.45rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .bl-quote blockquote { font-size: 1.55rem; } }
+
+/* a picture's caption (the line the original post set under it): small and grey, like the cover's credit */
+.bl-caption { margin: 10px 2px 2px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-muted); }
+.bl-prose .bl-caption a { text-decoration-thickness: 1.5px; }
