@@ -15,7 +15,7 @@ function isCurrent(path: string, href: string) {
 // the story version of the landing page has its own, shorter bar (owner, 2026-11-24):
 // [logo] [Home | Curriculum | Contact | More] [Sign in], the rest of the pages under More
 const STORY_MAIN = ["/cominilab", "/cominilab/curriculum", "/cominilab/contact"];
-const STORY_MORE = ["/cominilab/approach", "/cominilab/our-story"]; // the story site has no blog
+const STORY_MORE = ["/cominilab/approach", "/cominilab/our-story", "/cominilab/blog"]; // the blog is back (owner, 2026-11-30)
 
 function StoryMore({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
