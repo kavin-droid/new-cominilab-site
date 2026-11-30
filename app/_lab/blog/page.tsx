@@ -46,7 +46,7 @@ export default function BlogPage() {
           </div>
           <div className="bl-newest" aria-label="Newest post">
             <span className="lab-note bl-newest-note">Newest</span>
-            <PostCard post={latest} headingLevel={2} />
+            <PostCard post={latest} headingLevel={2} large />
           </div>
         </div>
       </section>

@@ -120,7 +120,7 @@
 @media (min-width: 900px) { .bl-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; } }
 .bl-newest { position: relative; display: flex; max-width: 400px; width: 100%; justify-self: center; }
 .bl-newest-note { position: absolute; z-index: 2; top: -14px; left: 14px; rotate: -3deg; }
-.bl-newest .bl-card { flex-direction: column; gap: 0; }
+.bl-newest .bl-card { flex-direction: column; gap: 0; align-items: stretch; } /* stretch: the phone/tablet row rule sets flex-start, which left the picture and text at their own width */
 .bl-newest .bl-card-pic { width: auto; }
 .bl-newest .bl-card-pic img { aspect-ratio: 4 / 3; }
 .bl-newest .bl-card-title { font-size: 1.3rem; }

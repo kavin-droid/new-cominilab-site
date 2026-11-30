@@ -13,12 +13,13 @@ export const postHref = (slug: string) => `/blog/${slug}/`;
 export const thumbOf = (src: string) => src.replace(/^\/images\/blog\//, "/images/blog/thumb/");
 
 /** A post in the app's library-card style: picture in a white margin, then date, title and a short excerpt. */
-export function PostCard({ post, headingLevel = 3 }: { post: BlogPost; headingLevel?: 2 | 3 | 4 }) {
+/** `large`: the full-size picture (the newest-post card, which can be shown wide) */
+export function PostCard({ post, headingLevel = 3, large = false }: { post: BlogPost; headingLevel?: 2 | 3 | 4; large?: boolean }) {
   const date = formatDate(post.date);
   const H = `h${headingLevel}` as "h2" | "h3" | "h4";
   return (
     <Link href={postHref(post.slug)} className="bl-card">
-      <span className="bl-card-pic">{post.coverImage ? <img src={thumbOf(post.coverImage)} alt="" loading="lazy" decoding="async" /> : null}</span>
+      <span className="bl-card-pic">{post.coverImage ? <img src={large ? post.coverImage : thumbOf(post.coverImage)} alt="" loading={large ? "eager" : "lazy"} decoding="async" /> : null}</span>
       <span className="bl-card-text">
         {date ? (
           <time className="bl-date" dateTime={post.date ?? undefined}>
