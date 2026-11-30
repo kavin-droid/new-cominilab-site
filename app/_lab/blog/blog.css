@@ -41,7 +41,6 @@
 
 .bl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 .bl-grid > li { display: flex; }
-@media (min-width: 640px) { .bl-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
 @media (min-width: 1024px) { .bl-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
 
 /* the card: the app's library card (.lab-lcard), with the words left-aligned for long titles */
@@ -55,8 +54,9 @@
 .bl-card-title { font-size: 1.12rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
 .bl-card-dek { font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* phones: picture-left rows so 68 posts stay quick to scan */
-@media (max-width: 639px) {
+/* phones and tablets (owner, 2026-11-30: tablet = the phone layout, sized up): picture-left rows so 68 posts stay
+   quick to scan */
+@media (max-width: 1023px) {
   .bl-card { flex-direction: row; gap: 14px; align-items: flex-start; }
   .bl-card-pic { flex: none; width: 96px; }
   .bl-card-pic img { aspect-ratio: 1 / 1; }
@@ -86,6 +86,10 @@
 .bl-prose h4 { font-size: 1.12rem; line-height: 1.3; font-weight: 700; margin-top: 1.6em; }
 .bl-prose :is(h2, h3, h4) + * { margin-top: 0.6em; }
 .bl-prose ul, .bl-prose ol { padding-left: 1.3em; display: grid; gap: 0.5em; }
+/* the site's reset takes list markers off; posts need them back (owner, 2026-11-30) */
+.bl-prose ul { list-style: disc; }
+.bl-prose ol { list-style: decimal; }
+.bl-prose ul ul { list-style: circle; }
 .bl-prose li::marker { color: var(--teal-700); font-weight: 700; }
 .bl-prose blockquote { margin-left: 0; margin-right: 0; padding: 22px 24px; background: var(--paper-2); border: 1.5px solid var(--line); font-size: 1.25rem; line-height: 1.5; font-weight: 600; color: var(--ink); }
 .bl-frame { margin-left: 0; margin-right: 0; padding: 8px; background: var(--paper); border: 1.5px solid var(--line-soft); box-shadow: var(--press-card); }
@@ -140,3 +144,30 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
 
 /* long titles and unbroken words never push the page sideways */
 .bl-title, .bl-card-title, .bl-prose { overflow-wrap: break-word; }
+
+/* ---------- tablets (640 to 1023px): the phone layout, sized up (owner, 2026-11-30) ----------
+   one centred column like the phone, with bigger type, pictures and spacing */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .bl-hero .lab-wrap, .bl-archive .lab-wrap, .bl-feature-wrap, .bl-article .lab-wrap, .bl-cover-wrap, .bl-cta-wrap, .bl-more .lab-wrap { max-width: calc(680px + 2 * var(--gutter)); }
+  .bl-hero { padding: 64px 0 40px; }
+  .bl-hero-in { display: grid; gap: 40px; }
+  .bl-hero .lab-h1 { font-size: 3.6rem; }
+  .bl-hero .lab-lede { font-size: 1.3rem; }
+  .bl-newest { max-width: none; justify-self: stretch; }
+  .bl-newest .bl-card-title { font-size: 1.6rem; }
+  .bl-grid { gap: 20px; }
+  .bl-card { gap: 20px; padding: 12px; }
+  .bl-card-pic { width: 160px; }
+  .bl-card-title { font-size: 1.3rem; }
+  .bl-card-dek { display: -webkit-box; font-size: 1.02rem; }
+  .bl-date { font-size: 1rem; }
+  .bl-years a { min-height: 52px; padding: 0 18px; font-size: 1.1rem; }
+  .bl-title { font-size: 3.2rem; }
+  .bl-dek { font-size: 1.35rem; }
+  .bl-prose { max-width: none; font-size: 1.24rem; }
+  .bl-prose h2 { font-size: 1.9rem; }
+  .bl-prose h3 { font-size: 1.5rem; }
+  .bl-cta { grid-template-columns: 1fr; text-align: left; padding: 32px; }
+  .bl-cta-art { display: none; }
+  .bl-cta-title { font-size: 1.8rem; }
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { BlogPost } from "@/lib/blog/types";
 import { getAllBlogPosts } from "@/lib/blog/data";
 import { LAB_URL } from "@/lib/lab/site";
-import { Landmark } from "@/components/lab/Card";
+import { Coco } from "@/components/lab/motion/CocoLive";
 import { ArrowRight } from "@/components/lab/Icons";
 import { PostBody } from "@/components/lab/blog/PostBody";
 import { PostCard, formatDate } from "@/components/lab/blog/PostCard";
@@ -63,7 +63,7 @@ export default function BlogPost({ post }: { post: BlogPost }) {
             </a>
           </div>
           <div className="bl-cta-art" aria-hidden="true">
-            <Landmark name="hopscotchArt" size={130} className="lab-bob" />
+            <Coco size={130} mood="happy" />
           </div>
         </div>
       </section>

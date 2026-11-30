@@ -112,7 +112,7 @@ body {
      viewport, but `vw` units include the scrollbar's own width on most desktop browsers - so the
      element ends up a few px wider than the page's actual visible content area, which otherwise
      shows up as a permanent horizontal scrollbar for that difference. */
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden made the body its own scroller once the menu locks the page (html overflow hidden), so the page jumped and the header and menu went off screen */
 }
 
 ::selection {
