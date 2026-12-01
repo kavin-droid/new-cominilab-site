@@ -28,6 +28,13 @@ type Props = {
 
 const PAGE = 24;
 
+/** age: a birthday cake */
+const AgeIcon = ({ color = "#0d0d0d" }: { color?: string }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c-.9-.9-.9-2 0-3 .9 1 .9 2.1 0 3z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 const GridIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke="#0d0d0d" strokeWidth="2" strokeLinejoin="round" />
@@ -43,7 +50,7 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
   const [len, setLen] = useState<LengthBand>("any");
   const [q, setQ] = useState("");
   // phones and tablets: topics, search and length open in a sheet from the bottom (owner, 2026-12-01)
-  const [sheet, setSheet] = useState<null | "topic" | "search" | "filter">(null);
+  const [sheet, setSheet] = useState<null | "topic" | "age" | "search" | "filter">(null);
   const [shown, setShown] = useState(PAGE);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -273,18 +280,14 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
           <span>{here ? here.name : "All topics"}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
+        <button type="button" className="vd-mbtn vd-mage" aria-label={age !== null ? `Age: ${ageGroupLabel(age)}` : "Age: all ages"} data-set={age !== null || undefined} onClick={() => setSheet("age")} aria-haspopup="dialog">
+          <AgeIcon />
+          <span>{age === null ? "All" : `${AGE_GROUPS[age].from}–${AGE_GROUPS[age].to}`}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#0d0d0d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
         <button type="button" className="vd-mbtn vd-micon" aria-label={needle ? `Search: ${q.trim()}` : "Search videos"} data-set={needle ? true : undefined} onClick={() => setSheet("search")} aria-haspopup="dialog">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
         </button>
-        <label className="vd-mbtn vd-mage" data-set={age !== null || undefined}>
-          <span className="vd-sr">Age</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0" stroke="#0d0d0d" strokeWidth="2.2" strokeLinecap="round" /></svg>
-          <select value={age === null ? "" : String(age)} onChange={(e) => setAge(e.target.value === "" ? null : Number(e.target.value))}>
-            <option value="">All</option>
-            {AGE_GROUPS.map((g, i) => <option key={g.cohort} value={i}>{`${g.from}–${g.to}`}</option>)}
-          </select>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#0d0d0d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </label>
         <button type="button" className="vd-mbtn vd-micon" aria-label={len !== "any" ? `Length: ${LENGTHS.find((l) => l.id === len)!.label}` : "Filter by length"} data-set={len !== "any" || undefined} onClick={() => setSheet("filter")} aria-haspopup="dialog">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h10M17 7h4M3 17h4M11 17h10M15 5v4M9 15v4" stroke="#0d0d0d" strokeWidth="2.2" strokeLinecap="round" /></svg>
         </button>
@@ -296,7 +299,7 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
           <div className="vd-sheet-scrim" onClick={() => setSheet(null)} aria-hidden="true" />
           <div className="vd-sheet" role="dialog" aria-modal="true" aria-labelledby="vd-sheet-title">
             <div className="vd-sheet-head">
-              <h3 id="vd-sheet-title">{sheet === "topic" ? "Topics" : sheet === "search" ? "Search videos" : "Length"}</h3>
+              <h3 id="vd-sheet-title">{sheet === "topic" ? "Topics" : sheet === "age" ? "Age" : sheet === "search" ? "Search videos" : "Length"}</h3>
               <button type="button" className="vd-iconbtn" aria-label="Close" onClick={() => setSheet(null)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
               </button>
@@ -311,6 +314,23 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
                     <TopicIcon topic={t.id} size={20} /> <span>{t.name}</span> <span className="vd-count">{(perTopic[t.id] ?? 0).toLocaleString("en-IN")}</span>
                   </button>
                 ))}
+              </div>
+            ) : sheet === "age" ? (
+              <div className="vd-sheet-body">
+                <div className="vd-sheet-list">
+                  <button type="button" className="vd-sheet-opt" aria-pressed={age === null} onClick={() => setAge(null)}>
+                    <AgeIcon color="#4a4a4a" /> <span>All ages</span>
+                  </button>
+                  {AGE_GROUPS.map((g, i) => (
+                    <button key={g.cohort} type="button" className="vd-sheet-opt" aria-pressed={age === i} onClick={() => setAge(i)}>
+                      <AgeIcon color="#4a4a4a" /> <span>{ageGroupLabel(i)}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="vd-sheet-actions">
+                  {age !== null ? <button type="button" className="lab-link vd-clear" onClick={() => setAge(null)}>Clear</button> : <span />}
+                  <button type="button" className="lab-btn lab-btn-teal" onClick={() => setSheet(null)}>Show {total.toLocaleString("en-IN")} video{total === 1 ? "" : "s"}</button>
+                </div>
               </div>
             ) : sheet === "search" ? (
               <div className="vd-sheet-body">
