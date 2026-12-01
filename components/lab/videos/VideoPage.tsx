@@ -4,7 +4,7 @@
 // shared /resources/videos/watch/ page renders the same thing for a video newer than the build.
 import { LAB_URL } from "@/lib/lab/site";
 import { lengthWords, topicById, topicHref, VIDEOS_HREF, type Video } from "@/lib/videos/model";
-import { YouTube } from "../blog/YouTube";
+import { AutoPlayer } from "./AutoPlayer";
 import { Coco } from "../motion/CocoLive";
 import { VideoGrid } from "./Shelves";
 import { TopicBadge } from "./VideoCard";
@@ -55,7 +55,7 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
 
         <div className="lab-wrap vd-player-wrap">
           <VideoGate id={v.id}>
-            <YouTube url={`https://www.youtube.com/watch?v=${v.id}`} title={v.title} />
+            <AutoPlayer id={v.id} title={v.title} />
           </VideoGate>
         </div>
 
