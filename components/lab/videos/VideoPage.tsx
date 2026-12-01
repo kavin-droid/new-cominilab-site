@@ -25,9 +25,9 @@ const ArrowRight = ({ color = "currentColor" }: { color?: string }) => (
  *  topic page names its topic, a video's page keeps "pick up where they left off" */
 export type CardPlace = { on: "list" } | { on: "topic"; topic: string } | { on: "video" };
 function cardCopy(place: CardPlace) {
-  if (place.on === "list") return { title: "Too many to choose from?", body: "Sign in to CominiLab and we’ll pick the right videos for your child, based on their age and what they’re learning." };
-  if (place.on === "topic") return { title: `The right ${place.topic} videos for your child`, body: `Sign in to CominiLab and we’ll choose ${place.topic} videos that fit their age and what they’re learning.` };
-  return { title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level, next to their daily maths plan." };
+  if (place.on === "list") return { button: "Open CominiLab", title: "Too many to choose from?", body: "Sign in to CominiLab and we’ll pick the right videos for your child, based on their age and what they’re learning." };
+  if (place.on === "topic") return { button: "Sign in to CominiLab", title: `The right ${place.topic} videos for your child`, body: `Sign in to CominiLab and we’ll choose ${place.topic} videos that fit their age and what they’re learning.` };
+  return { button: "Sign in to CominiLab", title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level, next to their daily maths plan." };
 }
 
 /** the way into the app: the blog's closing card, with Coco */
@@ -41,7 +41,7 @@ export function SignInCard({ place }: { place: CardPlace }) {
           <h2 id="vd-cta-title" className="lab-h3 vd-cta-title">{copy.title}</h2>
           <p className="lab-body">{copy.body}</p>
           <a className="lab-btn lab-btn-teal" href={LAB_URL}>
-            Sign in to CominiLab <ArrowRight color="#FFFFFF" />
+            {copy.button} <ArrowRight color="#FFFFFF" />
           </a>
         </div>
         <div className="vd-cta-art" aria-hidden="true">
