@@ -105,7 +105,8 @@ export function LabNav() {
           </Link>
           <nav className="lab-nav-links" aria-label="Main">
             {LAB_PAGES.filter((p) => STORY_MAIN.includes(p.href)).map((p) => (
-              <Link key={p.href} href={storyHref(p.href)}>{p.label}</Link>
+              // the page you're on is marked yellow, like Resources and More when you're in one of theirs (owner, 2026-12-01)
+              <Link key={p.href} href={storyHref(p.href)} aria-current={isCurrent(path, storyHref(p.href)) ? "page" : undefined}>{p.label}</Link>
             ))}
             {STORY_MENUS.map((m) => <StoryMenu key={m.label} path={path} label={m.label} items={m.items} />)}
           </nav>

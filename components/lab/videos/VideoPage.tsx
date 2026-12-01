@@ -21,14 +21,25 @@ const ArrowRight = ({ color = "currentColor" }: { color?: string }) => (
   </svg>
 );
 
+/** the card's words for where it shows (owner, 2026-12-01): browsing the list leans on picking for the child, a
+ *  topic page names its topic, a video's page keeps "pick up where they left off" */
+export type CardPlace = { on: "list" } | { on: "topic"; topic: string } | { on: "video" };
+function cardCopy(place: CardPlace) {
+  if (place.on === "list") return { title: "Too many to choose from?", body: "Sign in to CominiLab and we’ll pick the right videos for your child, based on their age and what they’re learning." };
+  if (place.on === "topic") return { title: `The right ${place.topic} videos for your child`, body: `Sign in to CominiLab and we’ll choose ${place.topic} videos that fit their age and what they’re learning.` };
+  return { title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level, next to their daily maths plan." };
+}
+
 /** the way into the app: the blog's closing card, with Coco */
-export function SignInCard({ matchVideo = false }: { matchVideo?: boolean }) {
+export function SignInCard({ place }: { place: CardPlace }) {
+  const matchVideo = place.on === "video";
+  const copy = cardCopy(place);
   return (
     <section className={`lab-wrap vd-cta-wrap${matchVideo ? " vd-cta-video" : ""}`} aria-labelledby="vd-cta-title">
       <div className="vd-cta">
         <div className="vd-cta-copy">
-          <h2 id="vd-cta-title" className="lab-h3 vd-cta-title">Pick up where they left off</h2>
-          <p className="lab-body">Sign in to CominiLab to save what your child has watched and get videos matched to their age and level, next to their daily maths plan.</p>
+          <h2 id="vd-cta-title" className="lab-h3 vd-cta-title">{copy.title}</h2>
+          <p className="lab-body">{copy.body}</p>
           <a className="lab-btn lab-btn-teal" href={LAB_URL}>
             Sign in to CominiLab <ArrowRight color="#FFFFFF" />
           </a>
@@ -90,7 +101,7 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
         </div>
       </article>
 
-      <SignInCard matchVideo />
+      <SignInCard place={{ on: "video" }} />
 
       {more.length ? (
         <section className="vd-morelike" aria-labelledby="vd-more-title">

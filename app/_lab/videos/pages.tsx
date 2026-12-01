@@ -90,7 +90,7 @@ export function VideosList() {
         </div>
       </section>
 
-      <SignInCard />
+      <SignInCard place={{ on: "list" }} />
     </main>
   );
 }
@@ -133,7 +133,7 @@ export function VideosTopic({ topic }: { topic: Topic }) {
           </VideoBrowser>
         </div>
       </section>
-      <SignInCard />
+      <SignInCard place={{ on: "topic", topic: topic.name }} />
     </main>
   );
 }
