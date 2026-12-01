@@ -40,11 +40,11 @@
 .vd-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.86rem; font-weight: 600; color: var(--ink-muted); }
 .vd-card-meta .vd-card-ch { display: contents; }
 .vd-card-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* read out on desktop, shown on phones */
-.vd-card-title { font-size: 1.04rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.vd-card-title { font-size: 1.04rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line, cut with "…" (owner, 2026-12-01) */
 .vd-card-ch2 { display: none; }
 .vd-card-dek { font-size: 0.98rem; line-height: 1.5; color: var(--ink-soft); }
 .vd-card-big .vd-card-text { padding: 16px 6px 10px; gap: 6px; }
-.vd-card-big .vd-card-title { font-size: 1.35rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; -webkit-line-clamp: 3; }
+.vd-card-big .vd-card-title { font-size: 1.35rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .vd-card-big .vd-dur { right: 10px; bottom: 10px; font-size: 0.85rem; padding: 3px 8px; }
 
 /* ---------- all videos ---------- */
@@ -68,7 +68,7 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 .vd-search-open, .vd-search-close { display: none; }
 .vd-select { position: relative; display: block; }
 .vd-select select { height: 52px; padding: 0 44px 0 16px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 0; box-shadow: var(--press); font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink); cursor: pointer; -webkit-appearance: none; appearance: none; }
-.vd-select select[data-set] { background: var(--note); border-color: var(--ink); }
+.vd-select select[data-set] { background: var(--active-bg); border-color: var(--active-edge); }
 .vd-select-chev { position: absolute; right: 14px; top: 50%; translate: 0 -50%; pointer-events: none; }
 
 /* topics: one sideways row of chips, arrows at the ends on desktop */
@@ -81,7 +81,7 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 .vd-topics-row[data-start][data-end] { -webkit-mask-image: none; mask-image: none; }
 .vd-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; white-space: nowrap; background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--press); font-size: 0.95rem; font-weight: 700; color: var(--ink); text-decoration: none; transition: translate 0.18s var(--ease-pop), box-shadow 0.18s ease; }
 .vd-chip:hover { translate: 0 -2px; }
-.vd-chip[aria-current="page"] { background: var(--note); border-color: var(--ink); box-shadow: 1px 1px 0 var(--ink); translate: 3px 3px; }
+.vd-chip[aria-current="page"] { background: var(--active-bg); border-color: var(--active-edge); box-shadow: 1px 1px 0 var(--active-edge); translate: 3px 3px; }
 .vd-chip[data-empty]:not([aria-current]) { color: #9a9a9a; }
 
 /* the heading, search, filters and topics hold under the menu while the videos scroll beneath them (owner,
@@ -170,7 +170,7 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
   .vd-grid .vd-card-text { padding: 1px 0 0; gap: 4px; min-width: 0; }
   .vd-grid .vd-card-meta { font-size: 0.8rem; }
   .vd-grid .vd-card-meta .vd-card-ch { display: none; }
-  .vd-grid .vd-card-title { font-size: 1rem; }
+  .vd-grid .vd-card-title { font-size: 1rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .vd-grid .vd-card-ch2 { display: block; font-size: 0.82rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .vd-shelves { gap: 40px; }
   .vd-shelf-head { flex-wrap: nowrap; margin-bottom: 14px; }

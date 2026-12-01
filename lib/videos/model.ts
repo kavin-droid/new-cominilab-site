@@ -48,7 +48,7 @@ export const TOPICS: Topic[] = [
   { id: "living", slug: "living-things", name: "Living things", tint: "#e9f3d6", ink: "#4c7a24", icon: "M5 20c0-9 6-15 15-15 0 9-6 15-15 15zM5 20l8-8" },
   { id: "science", slug: "science", name: "Science", tint: "#fff9db", ink: "#8a6d00", icon: "M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3M7.2 15h9.6" },
   { id: "space", slug: "earth-and-space", name: "Earth & space", tint: "#e6f1fb", ink: "#2f6fa8", icon: "M12 18.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM2.5 15.5c1.5 2.5 17-3.5 19-8" },
-  { id: "make", slug: "make-and-build", name: "Make & build", tint: "#f3ede4", ink: "#8a5a2b", icon: "M14.5 5.5a4 4 0 0 0 4.8 4.8L10 19.6a2 2 0 0 1-2.9 0l-2.7-2.7a2 2 0 0 1 0-2.9z" },
+  { id: "make", slug: "make-and-build", name: "Make & build", tint: "#f3ede4", ink: "#8a5a2b", icon: "M3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7zM8.5 3.5h7v7h-7z" },
   { id: "art", slug: "art-and-music", name: "Art & music", tint: "#fde8e4", ink: "#c0492f", icon: "M9 18V5.5l11-2V16M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" },
   { id: "world", slug: "people-and-places", name: "People & places", tint: "#eaf4ec", ink: "#2f7a4f", icon: "M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
   { id: "body", slug: "my-body", name: "My body", tint: "#fdebf0", ink: "#b03a5b", icon: "M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" },
@@ -96,6 +96,16 @@ export function tidyTitle(title: string, channel: string): string {
   t = t.replace(new RegExp(`\\s+-\\s+(${LANGS})(\\s+-\\s+arvind gupta)?$`, "i"), "");
   t = t.replace(/\s+-\s+arvind gupta$/i, "");
   t = t.replace(/:?\s*Crash Course Kids\s*#[\d.]+$/i, "");
+  // the channel's own name at the end ("… - FreeSchool", "…: Crash Course Kids Literature #4"; owner, 2026-12-01)
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const ch = norm(channel);
+  for (let k = 0; k < 2 && ch.length >= 3; k++) {
+    const m = t.match(/^(.*\S)\s*(?:\s[-–]\s|:\s)\s*([^-–:]+?)\s*$/);
+    if (!m || m[1].length < 3) break;
+    const tail = norm(m[2]);
+    if (tail && (tail === ch || (ch.length >= 4 && tail.includes(ch)) || (tail.length >= 5 && ch.includes(tail)))) t = m[1];
+    else break;
+  }
   t = t.replace(/\s+/g, " ").trim().replace(/[\s:,-]+$/, "");
   if (t && t === t.toLowerCase()) t = t[0].toUpperCase() + t.slice(1);
   return t || title.trim();

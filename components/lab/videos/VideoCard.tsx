@@ -41,7 +41,7 @@ export function VideoCard({ v, href, heading = 3, showTopic = false }: { v: Vide
           {v.agesLabel}
           <span className="vd-card-ch"> · {v.channel}</span>
         </span>
-        <H className="vd-card-title">{v.title}</H>
+        <H className="vd-card-title" title={v.title}>{v.title}</H>
         <span className="vd-card-ch2">{v.channel}</span>
       </span>
     </a>

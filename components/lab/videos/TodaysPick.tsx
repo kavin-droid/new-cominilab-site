@@ -27,7 +27,7 @@ export function TodaysPick({ pool, buildIndex }: { pool: DayPick[]; buildIndex: 
         </span>
         <span className="vd-card-text">
           <span className="vd-card-meta">{topicById(v.topic)?.name} · {v.agesLabel} · {v.channel}</span>
-          <h2 className="vd-card-title">{v.title}</h2>
+          <h2 className="vd-card-title" title={v.title}>{v.title}</h2>
           {v.summary ? <span className="vd-card-dek">{v.summary}</span> : null}
         </span>
       </a>
