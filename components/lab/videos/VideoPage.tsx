@@ -8,6 +8,8 @@ import { AutoPlayer } from "./AutoPlayer";
 import { Coco } from "../motion/CocoLive";
 import { VideoGrid } from "./Shelves";
 import { TopicIcon } from "./VideoCard";
+import { ConceptIcon } from "@/components/curriculum/ConceptIcon";
+import { conceptMark } from "@/lib/videos/concepts";
 import { VideoGate } from "./VideoGate";
 
 const ArrowLeft = () => (
@@ -62,6 +64,8 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
             <ArrowLeft /> All videos
           </a>
           <h1 className="vd-title">{v.title}</h1>
+          {/* who made it, right under the title (owner, 2026-12-01) */}
+          <p className="vd-from">From {v.channel}, on YouTube</p>
         </header>
 
         <div className="lab-wrap vd-player-wrap">
@@ -75,7 +79,6 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
             {/* laid out like an activity's info page in the CominiLab app (owner, 2026-12-01): who made it and
                 chips for topic, ages and length, then Description, then Concepts covered when the video lists them */}
             <div className="vd-intro">
-              <p className="vd-from">From {v.channel}, on YouTube</p>
               <ul className="vd-chips" aria-label="About this video">
                 <li>
                   <a className="vd-chip-i vd-chip-link" href={topicHref(topic)}>
@@ -84,11 +87,11 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
                   </a>
                 </li>
                 <li className="vd-chip-i">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0" stroke="#4a4a4a" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c-.9-.9-.9-2 0-3 .9 1 .9 2.1 0 3z" stroke="#c23d7d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   {v.agesLabel}
                 </li>
                 <li className="vd-chip-i">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#4a4a4a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#2e8e8a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   {lengthWords(v.seconds)}
                 </li>
               </ul>
@@ -108,7 +111,7 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
                   {v.concepts.map((c) => (
                     <li key={c}>
                       <span className="vd-concept-ic" aria-hidden="true">
-                        <TopicIcon topic={v.topic} size={20} />
+                        {conceptMark(c) ? <ConceptIcon concept={c} mark={conceptMark(c)} className="vd-concept-glyph" /> : <TopicIcon topic={v.topic} size={20} />}
                       </span>
                       {c}
                     </li>
