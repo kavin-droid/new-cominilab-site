@@ -3,7 +3,8 @@
 // newer than the build). Every page is built from the saved copy of the library, so search engines and AI tools read
 // it whole; in the browser the live library takes over (components/lab/videos/VideoBrowser.tsx, VideoGate.tsx).
 import { getAllVideos } from "@/lib/videos/data";
-import { AGE_GROUPS, TOPICS, VIDEOS_HREF, clock, featured, isoDuration, moreLike, thumbOf, topicById, topicHref, videoHref, type Topic, type Video } from "@/lib/videos/model";
+import { AGE_GROUPS, TOPICS, VIDEOS_HREF, dailyPool, dayIndex, indiaDay, isoDuration, moreLike, thumbOf, topicById, topicHref, videoHref, type Topic, type Video } from "@/lib/videos/model";
+import { TodaysPick } from "@/components/lab/videos/TodaysPick";
 import { SITE_URL } from "@/lib/lab/meta";
 import { JsonLd } from "@/components/lab/JsonLd";
 import { Shelves, VideoGrid, shelvesOf } from "@/components/lab/videos/Shelves";
@@ -38,7 +39,7 @@ const abs = (p: string) => `${SITE_URL}${p}`;
 /** /resources/videos */
 export function VideosList() {
   const all = getAllVideos();
-  const top = featured(all);
+  const pool = dailyPool(all);
   return (
     <main>
       <JsonLd
@@ -62,22 +63,7 @@ export function VideosList() {
             <p className="lab-lede">Hand-picked by the educators at Comini, and loved by the children in our classrooms. Short videos for {agesSpan(all)}, free to watch.</p>
             <a href="#all-videos" className="lab-btn lab-btn-white vd-browse vd-browse-wide">Browse all videos <ArrowDown /></a>
           </div>
-          {top ? (
-            <div className="vd-featured">
-              {top.teacherPick ? <span className="lab-note vd-featured-note">Top pick</span> : null}
-              <a className="vd-card vd-card-big" href={videoHref(top)}>
-                <span className="vd-card-pic">
-                  <img src={thumbOf(top.id, "hq")} alt="" width={480} height={270} fetchPriority="high" />
-                  <span className="vd-dur">{clock(top.seconds)}</span>
-                </span>
-                <span className="vd-card-text">
-                  <span className="vd-card-meta">{topicById(top.topic)?.name} · {top.agesLabel} · {top.channel}</span>
-                  <h2 className="vd-card-title">{top.title}</h2>
-                  {top.summary ? <span className="vd-card-dek">{top.summary}</span> : null}
-                </span>
-              </a>
-            </div>
-          ) : null}
+          <TodaysPick pool={pool} buildIndex={dayIndex(indiaDay(), pool.length)} />
           <a href="#all-videos" className="lab-btn lab-btn-white vd-browse vd-browse-narrow">Browse all videos <ArrowDown /></a>
         </div>
       </section>

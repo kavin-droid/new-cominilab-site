@@ -174,6 +174,30 @@ export function moreLike(v: Video, all: Video[], n = 4): Video[] {
   return [...same.filter(overlap), ...same.filter((o) => !overlap(o))].slice(0, n);
 }
 
+/** a small number from a string, the same everywhere (for the daily pick) */
+function hash(str: string) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/**
+ * Today's pick on the list page (owner, 2026-12-01): a different video each day, the same for everyone that day.
+ * Drawn from a pool of well-liked videos that have a summary and suit ages 4 to 7 (CominiLab's children), up to twelve
+ * per topic, in a fixed shuffled order so the topics take turns.
+ */
+export type DayPick = Pick<Video, "id" | "slug" | "title" | "channel" | "seconds" | "topic" | "agesLabel" | "summary">;
+export function dailyPool(all: Video[]): DayPick[] {
+  const pool = TOPICS.flatMap((t) => all.filter((v) => v.topic === t.id && v.summary && v.ages.some((a) => a >= 1 && a <= 3)).slice(0, 12));
+  return pool
+    .sort((a, b) => hash(a.id) - hash(b.id))
+    .map(({ id, slug, title, channel, seconds, topic, agesLabel, summary }) => ({ id, slug, title, channel, seconds, topic, agesLabel, summary }));
+}
+/** the day in India, as YYYY-MM-DD */
+export const indiaDay = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+/** which of the pool is today's: one step through it per day */
+export const dayIndex = (day: string, n: number) => (n ? Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000) % n : 0);
+
 /** the featured video on the list page: the best teacher pick for CominiLab's ages (5 to 7), else the best video */
 export function featured(all: Video[]): Video | undefined {
   return all.find((v) => v.teacherPick && v.ages.some((a) => a === 2 || a === 3) && v.summary) ?? all[0];
