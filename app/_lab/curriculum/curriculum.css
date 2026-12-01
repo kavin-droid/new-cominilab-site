@@ -54,7 +54,8 @@
 .cu-chip img { width: 30px; height: auto; }
 .cu-chip:hover { translate: 0 -2px; }
 .cu-chip:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--shade); }
-.cu-chip[aria-pressed="true"] { background: var(--note); border-color: var(--ink); box-shadow: none; translate: none; cursor: default; }
+/* picked: the same active state as the Videos chips, the app's selected library chip (owner, 2026-12-01) */
+.cu-chip[aria-pressed="true"] { background: var(--active-bg); border-color: var(--active-edge); box-shadow: inset 0 0 0 0.5px var(--active-edge); translate: none; cursor: default; }
 
 .cu-view { animation: cuIn 0.4s var(--ease-rise) both; }
 .cu-head { display: grid; gap: 20px; align-items: end; margin-bottom: 28px; }
@@ -102,7 +103,7 @@
 .cu-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin: 14px 0 20px; }
 .cu-stage { display: grid; place-items: center; min-height: 44px; padding: 0 4px; border: 1.5px solid var(--line); border-radius: 0; background: var(--paper); box-shadow: 3px 3px 0 var(--shade); font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; transition: translate 0.15s var(--ease-pop), box-shadow 0.15s ease; }
 .cu-stage:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--shade); }
-.cu-stage[aria-pressed="true"] { background: var(--teal-50); border-color: var(--teal-700); box-shadow: none; translate: none; font-weight: 800; }
+.cu-stage[aria-pressed="true"] { background: var(--active-bg); border-color: var(--active-edge); box-shadow: inset 0 0 0 0.5px var(--active-edge); translate: none; font-weight: 800; }
 .cu-stage.is-empty { background: var(--paper-2); border-color: var(--line); border-style: dashed; box-shadow: none; color: var(--ink-muted); cursor: default; font-weight: 500; }
 .cu-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
