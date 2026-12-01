@@ -39,7 +39,6 @@ const abs = (p: string) => `${SITE_URL}${p}`;
 export function VideosList() {
   const all = getAllVideos();
   const top = featured(all);
-  const picks = all.filter((v) => v.teacherPick).length;
   return (
     <main>
       <JsonLd
@@ -61,11 +60,6 @@ export function VideosList() {
               Videos worth <span className="lab-mark">watching</span>
             </h1>
             <p className="lab-lede">Hand-picked by the educators at Comini, and loved by the children in our classrooms. Short videos for {agesSpan(all)}, free to watch.</p>
-            <p className="vd-stats">
-              <span><b>{fmt(all.length)}</b> videos</span>
-              <span><b>{TOPICS.length}</b> topics</span>
-              <span><b>{fmt(picks)}</b> top picks</span>
-            </p>
             <a href="#all-videos" className="lab-btn lab-btn-white vd-browse vd-browse-wide">Browse all videos <ArrowDown /></a>
           </div>
           {top ? (

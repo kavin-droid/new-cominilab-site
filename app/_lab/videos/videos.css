@@ -19,7 +19,7 @@
 .vd-featured { position: relative; display: flex; width: 100%; }
 .vd-featured-note { position: absolute; z-index: 2; top: -14px; left: 14px; rotate: -3deg; }
 @media (min-width: 900px) {
-  .vd-hero { padding: 72px 0 56px; }
+  .vd-hero { padding: 112px 0 104px; } /* a little taller on desktop (owner, 2026-12-01) */
   .vd-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; }
   .vd-browse-wide { display: inline-flex; margin-top: 4px; }
   .vd-browse-narrow { display: none; }
