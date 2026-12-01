@@ -28,10 +28,10 @@ type Props = {
 
 const PAGE = 24;
 
-/** age: a birthday cake */
+/** age: a person (owner, 2026-12-01: was a birthday cake) */
 const AgeIcon = ({ color = "#0d0d0d" }: { color?: string }) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c-.9-.9-.9-2 0-3 .9 1 .9 2.1 0 3z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
   </svg>
 );
 
