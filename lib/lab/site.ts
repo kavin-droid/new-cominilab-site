@@ -11,12 +11,14 @@ export const LAB_PAGES = [
   { href: "/cominilab/curriculum", label: "Curriculum" },
   { href: "/cominilab/blog", label: "Blog" },
   { href: "/cominilab/contact", label: "Contact" },
+  { href: "/cominilab/resources/videos", label: "Videos" },
 ];
 
 /** the site is the story version alone, on short URLs (owner, 2026-11-26): "/", "/approach", "/our-story",
  *  "/curriculum", "/contact". LAB_PAGES keeps the old /cominilab paths as ids; storyHref turns one into its short URL.
- *  The blog came back on 2026-11-30 at /blog (in the header's More menu). */
-export const STORY_PAGES = ["/cominilab", "/cominilab/approach", "/cominilab/our-story", "/cominilab/curriculum", "/cominilab/blog", "/cominilab/contact"];
+ *  The blog came back on 2026-11-30 at /blog; on 2026-12-01 it moved with the new Videos page (/resources/videos)
+ *  into the header's Resources menu. */
+export const STORY_PAGES = ["/cominilab", "/cominilab/approach", "/cominilab/our-story", "/cominilab/curriculum", "/cominilab/blog", "/cominilab/contact", "/cominilab/resources/videos"];
 export const storyHref = (href: string) => (href === "/cominilab" ? "/" : href.replace(/^\/cominilab\//, "/"));
 
 /** the app's store pages (owner, 2026-11-25: the closing section shows a QR to install the app). Empty until the

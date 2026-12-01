@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-videos.mjs",
     "build": "next build",
+    "postbuild": "node scripts/prune-video-pages.mjs",
+    "videos": "node scripts/fetch-videos.mjs",
     "start": "next start",
     "lint": "eslint"
   },

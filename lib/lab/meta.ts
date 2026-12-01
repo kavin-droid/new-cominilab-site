@@ -22,14 +22,23 @@ const TWITTER_IMAGE = { url: "/og/cominilab-twitter.jpg", width: 1200, height: 6
 
 /** a page's metadata plus its share preview. `path` is the page's own URL path; `shareTitle` overrides the title in
  *  previews (defaults to "<page title> | CominiLab", or the site title for the home page). */
-export function withShare(m: Metadata, path: string, shareTitle?: string): Metadata {
+type ShareImage = { url: string; width?: number; height?: number; alt: string };
+/** a page that is an article or a video shares as one, with its own picture (owner, 2026-12-01: search and AI
+ *  answers are the goal for the blog and the Videos pages) */
+type ShareKind = { image?: ShareImage; type?: "article" | "video.other"; publishedTime?: string };
+
+export function withShare(m: Metadata, path: string, shareTitle?: string, kind: ShareKind = {}): Metadata {
   const pageTitle = typeof m.title === "string" ? `${m.title} | CominiLab` : SITE_TITLE;
   const title = shareTitle ?? pageTitle;
   const description = (m.description as string | undefined) ?? SITE_DESCRIPTION;
+  const og = { siteName: "CominiLab", locale: "en_IN", url: path, title, description, images: kind.image ? [kind.image] : OG_IMAGES };
   return {
     ...m,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "CominiLab", locale: "en_IN", url: path, title, description, images: OG_IMAGES },
-    twitter: { card: "summary_large_image", title, description, images: [TWITTER_IMAGE] },
+    openGraph:
+      kind.type === "article"
+        ? { ...og, type: "article", ...(kind.publishedTime ? { publishedTime: kind.publishedTime } : {}) }
+        : { ...og, type: kind.type ?? "website" },
+    twitter: { card: "summary_large_image", title, description, images: [kind.image ?? TWITTER_IMAGE] },
   };
 }

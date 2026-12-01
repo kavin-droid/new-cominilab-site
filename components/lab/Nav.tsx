@@ -13,11 +13,37 @@ function isCurrent(path: string, href: string) {
 }
 
 // the story version of the landing page has its own, shorter bar (owner, 2026-11-24):
-// [logo] [Home | Curriculum | Contact | More] [Sign in], the rest of the pages under More
+// [logo] [Home | Curriculum | Contact | Resources | More] [Sign in] (owner, 2026-12-01: Resources = Videos and Blog,
+// More = Our story and Our approach; each menu item has an icon tile and a line under its name)
 const STORY_MAIN = ["/cominilab", "/cominilab/curriculum", "/cominilab/contact"];
-const STORY_MORE = ["/cominilab/approach", "/cominilab/our-story", "/cominilab/blog"]; // the blog is back (owner, 2026-11-30)
 
-function StoryMore({ path }: { path: string }) {
+type MenuItem = { href: string; label: string; line: string; tint: string; ink: string; icon: string };
+const STORY_MENUS: { label: string; items: MenuItem[] }[] = [
+  {
+    label: "Resources",
+    items: [
+      { href: "/resources/videos", label: "Videos", line: "Free videos for ages 2 to 12", tint: "#E8F7F6", ink: "#2E8E8A", icon: "M3.5 6.5h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM16.5 10.5l5-3v9l-5-3" },
+      { href: "/blog", label: "Blog", line: "Notes for parents on learning and schooling", tint: "#FFF9DB", ink: "#8A6D00", icon: "M5 3.5h10l4 4v13H5zM15 3.5v4h4M8.5 12h7M8.5 16h7" },
+    ],
+  },
+  {
+    label: "More",
+    items: [
+      { href: "/our-story", label: "Our story", line: "Who we are and why we started", tint: "#F0ECFF", ink: "#6A4FD6", icon: "M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" },
+      { href: "/approach", label: "Our approach", line: "How children learn with CominiLab", tint: "#FFEEF6", ink: "#C23D7D", icon: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z" },
+    ],
+  },
+];
+
+function MenuIcon({ item }: { item: MenuItem }) {
+  return (
+    <span className="lab-menu-ico" style={{ background: item.tint }} aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d={item.icon} stroke={item.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </span>
+  );
+}
+
+function StoryMenu({ path, label, items }: { path: string; label: string; items: MenuItem[] }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -28,16 +54,21 @@ function StoryMore({ path }: { path: string }) {
     window.addEventListener("keydown", key);
     return () => { window.removeEventListener("pointerdown", off); window.removeEventListener("keydown", key); };
   }, [open]);
+  const here = items.some((it) => isCurrent(path, it.href));
   return (
     <div className="lab-more" ref={box}>
-      <button type="button" className="lab-more-btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-        More
+      <button type="button" className="lab-more-btn" aria-expanded={open} aria-haspopup="true" data-here={here || undefined} onClick={() => setOpen((o) => !o)}>
+        {label}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {open ? (
-        <div className="lab-more-menu">
-          {LAB_PAGES.filter((p) => STORY_MORE.includes(p.href)).map((p) => (
-            <Link key={p.href} href={storyHref(p.href)} aria-current={isCurrent(path, storyHref(p.href)) ? "page" : undefined} onClick={() => setOpen(false)}>{p.label}</Link>
+        <div className="lab-more-menu lab-more-menu-rich">
+          {items.map((it) => (
+            <Link key={it.href} href={`${it.href}/`} aria-current={isCurrent(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+              <MenuIcon item={it} />
+              <span className="lab-menu-name">{it.label}</span>
+              <span className="lab-menu-line">{it.line}</span>
+            </Link>
           ))}
         </div>
       ) : null}
@@ -76,7 +107,7 @@ export function LabNav() {
             {LAB_PAGES.filter((p) => STORY_MAIN.includes(p.href)).map((p) => (
               <Link key={p.href} href={storyHref(p.href)}>{p.label}</Link>
             ))}
-            <StoryMore path={path} />
+            {STORY_MENUS.map((m) => <StoryMenu key={m.label} path={path} label={m.label} items={m.items} />)}
           </nav>
           <StoreMenu />
           <a className="lab-btn lab-btn-white lab-btn-sm lab-nav-cta" href={LAB_URL}>Sign in</a>
@@ -89,8 +120,17 @@ export function LabNav() {
         {/* always in the page so it can slide out as well as in; closed, it is hidden and inert */}
         <div className="lab-menu-scrim" data-open={open || undefined} aria-hidden="true" onClick={() => setOpen(false)} />
         <nav id="lab-menu" className="lab-menu" aria-label="Main" data-open={open || undefined} inert={!open}>
-          {[...STORY_MAIN, ...STORY_MORE].map((h) => LAB_PAGES.find((p) => p.href === h)!).map((p) => (
+          {STORY_MAIN.map((h) => LAB_PAGES.find((p) => p.href === h)!).map((p) => (
             <Link key={p.href} href={storyHref(p.href)} aria-current={isCurrent(path, storyHref(p.href)) ? "page" : undefined} onClick={() => setOpen(false)}>{p.label}</Link>
+          ))}
+          {/* Resources and More as two labelled groups (owner, 2026-12-01) */}
+          {STORY_MENUS.map((m) => (
+            <div key={m.label} className="lab-menu-group" role="group" aria-label={m.label}>
+              <p className="lab-menu-label" aria-hidden="true">{m.label}</p>
+              {m.items.map((it) => (
+                <Link key={it.href} href={`${it.href}/`} aria-current={isCurrent(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>{it.label}</Link>
+              ))}
+            </div>
           ))}
           <a className="lab-btn lab-btn-teal" href={LAB_URL}>Sign in</a>
         </nav>
