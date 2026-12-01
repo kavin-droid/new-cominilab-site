@@ -28,6 +28,12 @@ type Props = {
 
 const PAGE = 24;
 
+const GridIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke="#0d0d0d" strokeWidth="2" strokeLinejoin="round" />
+  </svg>
+);
+
 export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
   // the topic shown: a chip changes it in place (owner, 2026-12-01), and the address follows it so it can be shared
   const [topic, setTopic] = useState<TopicId | undefined>(startTopic);
@@ -36,7 +42,8 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
   const [age, setAge] = useState<number | null>(null);
   const [len, setLen] = useState<LengthBand>("any");
   const [q, setQ] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+  // phones and tablets: topics, search and length open in a sheet from the bottom (owner, 2026-12-01)
+  const [sheet, setSheet] = useState<null | "topic" | "search" | "filter">(null);
   const [shown, setShown] = useState(PAGE);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -88,9 +95,17 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
   }, []);
   const nudge = (dir: 1 | -1) => scroller.current?.scrollBy({ left: dir * Math.max(240, (scroller.current.clientWidth ?? 600) * 0.7), behavior: "smooth" });
 
+  // an open sheet: the page behind holds still, Escape closes it, search's field is ready to type in
   useEffect(() => {
-    if (searchOpen) field.current?.focus();
-  }, [searchOpen]);
+    if (!sheet) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setSheet(null);
+    window.addEventListener("keydown", key);
+    if (sheet === "search") window.setTimeout(() => field.current?.focus(), 60);
+    return () => { root.style.overflow = prev; window.removeEventListener("keydown", key); };
+  }, [sheet]);
 
   // the bar holds under the menu once the page scrolls past it (videos.css): a marker just above it says when
   useEffect(() => {
@@ -117,6 +132,10 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
   const pickTopic = (e: MouseEvent<HTMLAnchorElement>, id: TopicId | undefined) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
+    showTopic(id);
+  };
+  const showTopic = (id: TopicId | undefined) => {
+    setSheet(null);
     if (id === topic) return;
     setTopic(id);
     const t = id ? topicById(id) : undefined;
@@ -203,18 +222,12 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
       <div className="vd-bar" ref={bar} data-stuck={stuck || undefined}>
       <div className="vd-archive-head">
         <h2 className="lab-h2 vd-archive-title">{here ? here.name : "All videos"}</h2>
-        <div className="vd-controls" data-open={searchOpen || undefined}>
-          <button type="button" className="vd-iconbtn vd-search-open" aria-label="Search videos" onClick={() => setSearchOpen(true)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
-          </button>
+        <div className="vd-controls">
           <label className="vd-search">
             <span className="vd-sr">Search videos</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" stroke="#6b6b6b" strokeWidth="2.2" strokeLinecap="round" /></svg>
-            <input ref={field} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search, like “fractions” or “volcano”" enterKeyHint="search" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search, like “fractions” or “volcano”" enterKeyHint="search" />
           </label>
-          <button type="button" className="vd-iconbtn vd-search-close" aria-label="Close search" onClick={() => { setSearchOpen(false); setQ(""); }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
-          </button>
           <label className="vd-select">
             <span className="vd-sr">Age</span>
             <select value={age === null ? "" : String(age)} onChange={(e) => setAge(e.target.value === "" ? null : Number(e.target.value))} data-set={age !== null || undefined}>
@@ -252,7 +265,84 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </nav>
+
+      {/* phones and tablets: one row. Topic, search and length open a sheet; age stays a dropdown */}
+      <div className="vd-mrow">
+        <button type="button" className="vd-mbtn vd-mtopic" data-set={here ? true : undefined} onClick={() => setSheet("topic")} aria-haspopup="dialog">
+          {here ? <TopicIcon topic={here.id} size={18} /> : <GridIcon />}
+          <span>{here ? here.name : "All topics"}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button type="button" className="vd-mbtn vd-micon" aria-label={needle ? `Search: ${q.trim()}` : "Search videos"} data-set={needle ? true : undefined} onClick={() => setSheet("search")} aria-haspopup="dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        </button>
+        <label className="vd-mbtn vd-mage" data-set={age !== null || undefined}>
+          <span className="vd-sr">Age</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0" stroke="#0d0d0d" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          <select value={age === null ? "" : String(age)} onChange={(e) => setAge(e.target.value === "" ? null : Number(e.target.value))}>
+            <option value="">All</option>
+            {AGE_GROUPS.map((g, i) => <option key={g.cohort} value={i}>{`${g.from}–${g.to}`}</option>)}
+          </select>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#0d0d0d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </label>
+        <button type="button" className="vd-mbtn vd-micon" aria-label={len !== "any" ? `Length: ${LENGTHS.find((l) => l.id === len)!.label}` : "Filter by length"} data-set={len !== "any" || undefined} onClick={() => setSheet("filter")} aria-haspopup="dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h10M17 7h4M3 17h4M11 17h10M15 5v4M9 15v4" stroke="#0d0d0d" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        </button>
       </div>
+      </div>
+
+      {sheet ? (
+        <>
+          <div className="vd-sheet-scrim" onClick={() => setSheet(null)} aria-hidden="true" />
+          <div className="vd-sheet" role="dialog" aria-modal="true" aria-labelledby="vd-sheet-title">
+            <div className="vd-sheet-head">
+              <h3 id="vd-sheet-title">{sheet === "topic" ? "Topics" : sheet === "search" ? "Search videos" : "Length"}</h3>
+              <button type="button" className="vd-iconbtn" aria-label="Close" onClick={() => setSheet(null)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
+              </button>
+            </div>
+            {sheet === "topic" ? (
+              <div className="vd-sheet-list">
+                <button type="button" className="vd-sheet-opt" aria-pressed={!here} onClick={() => showTopic(undefined)}>
+                  <GridIcon /> <span>All topics</span> <span className="vd-count">{allCount.toLocaleString("en-IN")}</span>
+                </button>
+                {TOPICS.map((t) => (
+                  <button key={t.id} type="button" className="vd-sheet-opt" aria-pressed={here?.id === t.id} data-empty={!perTopic[t.id] || undefined} onClick={() => showTopic(t.id)}>
+                    <TopicIcon topic={t.id} size={20} /> <span>{t.name}</span> <span className="vd-count">{(perTopic[t.id] ?? 0).toLocaleString("en-IN")}</span>
+                  </button>
+                ))}
+              </div>
+            ) : sheet === "search" ? (
+              <div className="vd-sheet-body">
+                <label className="vd-search vd-sheet-search">
+                  <span className="vd-sr">Search videos</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" stroke="#6b6b6b" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                  <input ref={field} type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") setSheet(null); }} placeholder="Like “fractions” or “volcano”" enterKeyHint="search" />
+                </label>
+                <div className="vd-sheet-actions">
+                  {needle ? <button type="button" className="lab-link vd-clear" onClick={() => setQ("")}>Clear</button> : <span />}
+                  <button type="button" className="lab-btn lab-btn-teal" onClick={() => setSheet(null)}>Show {total.toLocaleString("en-IN")} video{total === 1 ? "" : "s"}</button>
+                </div>
+              </div>
+            ) : (
+              <div className="vd-sheet-body">
+                <div className="vd-sheet-list">
+                  {LENGTHS.map((l) => (
+                    <button key={l.id} type="button" className="vd-sheet-opt" aria-pressed={len === l.id} onClick={() => setLen(l.id)}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#4a4a4a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <span>{l.label}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="vd-sheet-actions">
+                  {len !== "any" ? <button type="button" className="lab-link vd-clear" onClick={() => setLen("any")}>Clear</button> : <span />}
+                  <button type="button" className="lab-btn lab-btn-teal" onClick={() => setSheet(null)}>Show {total.toLocaleString("en-IN")} video{total === 1 ? "" : "s"}</button>
+                </div>
+              </div>
+            )}
+          </div>
+        </>
+      ) : null}
 
       <div className="vd-summary">
         <p aria-live="polite">{summary}</p>

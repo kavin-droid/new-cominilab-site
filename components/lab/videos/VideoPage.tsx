@@ -7,7 +7,7 @@ import { lengthWords, topicById, topicHref, VIDEOS_HREF, type Video } from "@/li
 import { AutoPlayer } from "./AutoPlayer";
 import { Coco } from "../motion/CocoLive";
 import { VideoGrid } from "./Shelves";
-import { TopicBadge } from "./VideoCard";
+import { TopicIcon } from "./VideoCard";
 import { VideoGate } from "./VideoGate";
 
 const ArrowLeft = () => (
@@ -72,29 +72,49 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
 
         <div className="lab-wrap vd-article-body">
           <div className="vd-article-col">
+            {/* laid out like an activity's info page in the CominiLab app (owner, 2026-12-01): who made it and
+                chips for topic, ages and length, then Description, then Concepts covered when the video lists them */}
             <div className="vd-intro">
-              {v.summary ? <p className="vd-dek">{v.summary}</p> : null}
               <p className="vd-from">From {v.channel}, on YouTube</p>
-              {/* topic, ages and length under the channel line (owner, 2026-12-01) */}
-              <p className="vd-article-meta">
-                <a className="vd-article-topic" href={topicHref(topic)}>
-                  <TopicBadge topic={v.topic} size={28} />
-                  {topic.name}
-                </a>
-                <span aria-hidden="true">·</span>
-                <span>{v.agesLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span>{lengthWords(v.seconds)}</span>
-              </p>
+              <ul className="vd-chips" aria-label="About this video">
+                <li>
+                  <a className="vd-chip-i vd-chip-link" href={topicHref(topic)}>
+                    <TopicIcon topic={v.topic} size={18} />
+                    {topic.name}
+                  </a>
+                </li>
+                <li className="vd-chip-i">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0" stroke="#4a4a4a" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                  {v.agesLabel}
+                </li>
+                <li className="vd-chip-i">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#4a4a4a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {lengthWords(v.seconds)}
+                </li>
+              </ul>
             </div>
 
+            {v.summary ? (
+              <section className="vd-sec">
+                <h2 className="vd-h">Description</h2>
+                <p className="vd-dek">{v.summary}</p>
+              </section>
+            ) : null}
+
             {v.concepts.length ? (
-              <div className="vd-covers">
-                <h2 className="vd-h">What it covers</h2>
-                <ul className="vd-tags">
-                  {v.concepts.map((c) => <li key={c}>{c}</li>)}
+              <section className="vd-sec">
+                <h2 className="vd-h">Concepts covered</h2>
+                <ul className="vd-concepts">
+                  {v.concepts.map((c) => (
+                    <li key={c}>
+                      <span className="vd-concept-ic" aria-hidden="true">
+                        <TopicIcon topic={v.topic} size={20} />
+                      </span>
+                      {c}
+                    </li>
+                  ))}
                 </ul>
-              </div>
+              </section>
             ) : null}
             {/* owner, 2026-12-01: no "Why it's on this list" box or "Something wrong?" line */}
           </div>
