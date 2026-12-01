@@ -82,7 +82,16 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 .vd-chip[aria-current="page"] { background: var(--note); border-color: var(--ink); box-shadow: 1px 1px 0 var(--ink); translate: 3px 3px; }
 .vd-chip[data-empty]:not([aria-current]) { color: #9a9a9a; }
 
-.vd-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 22px; padding-top: 20px; border-top: 1.5px solid var(--line-soft); }
+/* the heading, search, filters and topics hold under the menu while the videos scroll beneath them (owner,
+   2026-12-01); once held, the heading shrinks (desktop) or steps aside (phones) to leave room for the videos */
+.vd-edge { height: 0; }
+.vd-bar { position: sticky; top: var(--nav-h); z-index: 6; margin: -16px calc(-1 * var(--gutter)) 0; padding: 16px var(--gutter) 14px; background: var(--paper-2); border-bottom: 1.5px solid var(--line-soft); }
+.vd-bar .vd-archive-title { transition: font-size 0.2s ease; }
+.vd-bar[data-stuck] { box-shadow: 0 6px 12px -10px rgba(13, 13, 13, 0.25); }
+.vd-bar[data-stuck] .vd-archive-title { font-size: 2rem; }
+.vd-bar[data-stuck] .vd-topics { margin-top: 16px; }
+.vd-wait { min-height: 60vh; }
+.vd-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 20px; }
 .vd-summary p { font-size: 1.05rem; font-weight: 600; color: var(--ink-soft); }
 .vd-clear { padding: 0; border: 0; background: none; font: inherit; font-size: 1rem; cursor: pointer; }
 
@@ -188,7 +197,10 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
   .vd-topics { margin: 20px calc(-1 * var(--gutter)) 0; }
   .vd-topics .vd-topics-arrow { display: none; }
   .vd-topics-row { padding: 2px var(--gutter) 8px; }
-  .vd-summary { margin-top: 14px; padding-top: 16px; }
+  .vd-summary { margin-top: 16px; }
+  .vd-bar { padding-bottom: 10px; }
+  .vd-bar[data-stuck] .vd-archive-title { display: none; }
+  .vd-bar[data-stuck] .vd-topics { margin-top: 12px; }
   .vd-summary p { font-size: 0.98rem; }
   .vd-results { margin-top: 28px; }
   .vd-more .lab-btn { width: 100%; }

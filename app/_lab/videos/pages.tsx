@@ -64,13 +64,13 @@ export function VideosList() {
             <p className="vd-stats">
               <span><b>{fmt(all.length)}</b> videos</span>
               <span><b>{TOPICS.length}</b> topics</span>
-              <span><b>{fmt(picks)}</b> teacher picks</span>
+              <span><b>{fmt(picks)}</b> top picks</span>
             </p>
             <a href="#all-videos" className="lab-btn lab-btn-white vd-browse vd-browse-wide">Browse all videos <ArrowDown /></a>
           </div>
           {top ? (
             <div className="vd-featured">
-              {top.teacherPick ? <span className="lab-note vd-featured-note">Teacher pick</span> : null}
+              {top.teacherPick ? <span className="lab-note vd-featured-note">Top pick</span> : null}
               <a className="vd-card vd-card-big" href={videoHref(top)}>
                 <span className="vd-card-pic">
                   <img src={thumbOf(top.id, "hq")} alt="" width={480} height={270} fetchPriority="high" />

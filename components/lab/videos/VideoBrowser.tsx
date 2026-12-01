@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { loadLiveLibrary } from "@/lib/videos/live";
 import {
-  AGE_GROUPS, LENGTHS, TOPICS, VIDEOS_HREF, WATCH_HREF, ageGroupLabel, lengthBand, topicById, topicHref,
+  AGE_GROUPS, LENGTHS, TOPICS, VIDEOS_HREF, WATCH_HREF, ageGroupLabel, lengthBand, topicById, topicBySlug, topicHref,
   type LengthBand, type TopicId, type Video,
 } from "@/lib/videos/model";
 import { Shelves, VideoGrid, shelvesOf } from "./Shelves";
@@ -28,7 +28,9 @@ type Props = {
 
 const PAGE = 24;
 
-export function VideoBrowser({ topic, counts, children }: Props) {
+export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
+  // the topic shown: a chip changes it in place (owner, 2026-12-01), and the address follows it so it can be shared
+  const [topic, setTopic] = useState<TopicId | undefined>(startTopic);
   const [videos, setVideos] = useState<Video[] | null>(null);
   const [built, setBuilt] = useState<Record<string, string>>({});
   const [age, setAge] = useState<number | null>(null);
@@ -38,6 +40,9 @@ export function VideoBrowser({ topic, counts, children }: Props) {
   const [shown, setShown] = useState(PAGE);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const edge = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
   const [edges, setEdges] = useState({ start: true, end: false });
 
   // the filters from the address, then the live library
@@ -85,6 +90,41 @@ export function VideoBrowser({ topic, counts, children }: Props) {
     if (searchOpen) field.current?.focus();
   }, [searchOpen]);
 
+  // the bar holds under the menu once the page scrolls past it (videos.css): a marker just above it says when
+  useEffect(() => {
+    const el = edge.current;
+    if (!el) return;
+    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 68;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < navH + 1), { rootMargin: `-${navH + 1}px 0px 0px 0px` });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // back and forward move between topics the same way
+  useEffect(() => {
+    const onPop = () => {
+      const m = window.location.pathname.match(/\/resources\/videos\/topic\/([^/]+)/);
+      setTopic(m ? topicBySlug(m[1])?.id : undefined);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  /** a chip shows its topic here, without opening a new page; the chip stays a real link for search engines and for
+   *  opening in a new tab */
+  const pickTopic = (e: MouseEvent<HTMLAnchorElement>, id: TopicId | undefined) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (id === topic) return;
+    setTopic(id);
+    const t = id ? topicById(id) : undefined;
+    window.history.pushState(null, "", `${t ? topicHref(t) : VIDEOS_HREF}${query}`);
+    document.title = t ? `${t.name} videos for children | CominiLab` : "Free learning videos for children | CominiLab";
+    // back to the top of the list if it had scrolled past
+    const sec = bar.current?.closest("section");
+    if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
   const needle = q.trim().toLowerCase();
   const matches = useMemo(() => {
     if (!videos) return null;
@@ -118,8 +158,9 @@ export function VideoBrowser({ topic, counts, children }: Props) {
   ].join("");
   const summary = total ? `Showing ${total.toLocaleString("en-IN")} video${total === 1 ? "" : "s"}${parts}` : `No videos${parts}`;
 
-  // what goes in the results area
-  let results: ReactNode = children;
+  // what goes in the results area: the build's copy until the live library arrives (only for the topic the page
+  // opened on; another topic waits for the library, a moment at most)
+  let results: ReactNode = topic === startTopic ? children : <div className="vd-wait" aria-busy="true" />;
   if (matches) {
     const list = here ? inTopic! : needle ? matches : null;
     if (!total) {
@@ -156,6 +197,8 @@ export function VideoBrowser({ topic, counts, children }: Props) {
 
   return (
     <>
+      <div className="vd-edge" ref={edge} aria-hidden="true" />
+      <div className="vd-bar" ref={bar} data-stuck={stuck || undefined}>
       <div className="vd-archive-head">
         <h2 className="lab-h2 vd-archive-title">{here ? here.name : "All videos"}</h2>
         <div className="vd-controls" data-open={searchOpen || undefined}>
@@ -193,11 +236,11 @@ export function VideoBrowser({ topic, counts, children }: Props) {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
         <div className="vd-topics-row" ref={scroller} onScroll={measure} data-start={edges.start || undefined} data-end={edges.end || undefined}>
-          <a className="vd-chip" href={`${VIDEOS_HREF}${query}#all-videos`} aria-current={!here ? "page" : undefined}>
+          <a className="vd-chip" href={`${VIDEOS_HREF}${query}#all-videos`} aria-current={!here ? "page" : undefined} onClick={(e) => pickTopic(e, undefined)}>
             All topics <span className="vd-count">{allCount.toLocaleString("en-IN")}</span>
           </a>
           {TOPICS.map((t) => (
-            <a key={t.id} className="vd-chip" href={`${topicHref(t)}${query}`} aria-current={here?.id === t.id ? "page" : undefined} data-empty={!perTopic[t.id] || undefined}>
+            <a key={t.id} className="vd-chip" href={`${topicHref(t)}${query}`} aria-current={here?.id === t.id ? "page" : undefined} data-empty={!perTopic[t.id] || undefined} onClick={(e) => pickTopic(e, t.id)}>
               <TopicIcon topic={t.id} size={18} />
               {t.name} <span className="vd-count">{(perTopic[t.id] ?? 0).toLocaleString("en-IN")}</span>
             </a>
@@ -207,6 +250,7 @@ export function VideoBrowser({ topic, counts, children }: Props) {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </nav>
+      </div>
 
       <div className="vd-summary">
         <p aria-live="polite">{summary}</p>
