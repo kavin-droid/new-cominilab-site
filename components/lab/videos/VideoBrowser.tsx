@@ -80,7 +80,9 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
     measure();
     const el = scroller.current;
     // the current topic's chip starts in view
-    el?.querySelector<HTMLElement>("[aria-current='page']")?.scrollIntoView({ block: "nearest", inline: "center" });
+    // (sideways only: scrollIntoView would also scroll the page down to the row on phones)
+    const chip = el?.querySelector<HTMLElement>("[aria-current='page']");
+    if (el && chip) el.scrollLeft = chip.offsetLeft - (el.clientWidth - chip.offsetWidth) / 2;
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
