@@ -29,10 +29,10 @@ export function Shelves({ shelves, hrefOf, query = "" }: { shelves: Shelf[]; hre
             <h3 id={`vd-shelf-${s.topic.id}`} className="vd-shelf-title">
               <TopicBadge topic={s.topic.id} />
               {s.topic.name}
-              <span className="vd-count">{s.total.toLocaleString("en-IN")}</span>
             </h3>
             <a className="lab-link vd-seeall" href={`${topicHref(s.topic)}${query}`}>
-              See all<span className="vd-seeall-n"> {s.total.toLocaleString("en-IN")}</span> <Arrow />
+              {/* one text run, so the underline runs unbroken under "See all 166" */}
+              <span>See all<span className="vd-seeall-n"> {s.total.toLocaleString("en-IN")}</span></span> <Arrow />
             </a>
           </div>
           <ul className="vd-grid">

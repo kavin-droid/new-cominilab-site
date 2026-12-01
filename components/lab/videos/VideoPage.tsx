@@ -29,7 +29,7 @@ export type CardPlace = { on: "list" } | { on: "topic"; topic: string } | { on: 
 function cardCopy(place: CardPlace) {
   if (place.on === "list") return { button: "Open CominiLab", title: "Too many to choose from?", body: "Sign in to CominiLab and we’ll pick the right videos for your child, based on their age and what they’re learning." };
   if (place.on === "topic") return { button: "Open CominiLab", title: `The right ${place.topic} videos for your child`, body: `Sign in to CominiLab and we’ll choose ${place.topic} videos that fit their age and what they’re learning.` };
-  return { button: "Open CominiLab", title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level, next to their daily maths plan." };
+  return { button: "Open CominiLab", title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level." };
 }
 
 /** the way into the app: the blog's closing card, with Coco */
