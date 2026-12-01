@@ -35,6 +35,13 @@ const AgeIcon = ({ color = "#0d0d0d" }: { color?: string }) => (
   </svg>
 );
 
+/** length: a clock */
+const ClockIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#0d0d0d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 const GridIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke="#0d0d0d" strokeWidth="2" strokeLinejoin="round" />
@@ -299,7 +306,10 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
           <div className="vd-sheet-scrim" onClick={() => setSheet(null)} aria-hidden="true" />
           <div className="vd-sheet" role="dialog" aria-modal="true" aria-labelledby="vd-sheet-title">
             <div className="vd-sheet-head">
-              <h3 id="vd-sheet-title">{sheet === "topic" ? "Topics" : sheet === "age" ? "Age" : sheet === "search" ? "Search videos" : "Length"}</h3>
+              <h3 id="vd-sheet-title">
+                {sheet === "age" ? <AgeIcon /> : sheet === "filter" ? <ClockIcon /> : null}
+                {sheet === "topic" ? "Topics" : sheet === "age" ? "Age" : sheet === "search" ? "Search videos" : "Length"}
+              </h3>
               <button type="button" className="vd-iconbtn" aria-label="Close" onClick={() => setSheet(null)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#0d0d0d" strokeWidth="2.4" strokeLinecap="round" /></svg>
               </button>
@@ -319,11 +329,11 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
               <div className="vd-sheet-body">
                 <div className="vd-sheet-list">
                   <button type="button" className="vd-sheet-opt" aria-pressed={age === null} onClick={() => setAge(null)}>
-                    <AgeIcon color="#4a4a4a" /> <span>All ages</span>
+                    <span>All ages</span>
                   </button>
                   {AGE_GROUPS.map((g, i) => (
                     <button key={g.cohort} type="button" className="vd-sheet-opt" aria-pressed={age === i} onClick={() => setAge(i)}>
-                      <AgeIcon color="#4a4a4a" /> <span>{ageGroupLabel(i)}</span>
+                      <span>{ageGroupLabel(i)}</span>
                     </button>
                   ))}
                 </div>
@@ -349,7 +359,6 @@ export function VideoBrowser({ topic: startTopic, counts, children }: Props) {
                 <div className="vd-sheet-list">
                   {LENGTHS.map((l) => (
                     <button key={l.id} type="button" className="vd-sheet-opt" aria-pressed={len === l.id} onClick={() => setLen(l.id)}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#4a4a4a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <span>{l.label}</span>
                     </button>
                   ))}
