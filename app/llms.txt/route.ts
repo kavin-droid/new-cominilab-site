@@ -25,7 +25,7 @@ export function GET() {
     "",
     "## Free videos for children",
     "",
-    `- [All videos](${SITE_URL}${VIDEOS_HREF}): ${videos.length} short videos for ages 2 to 12, recommended by teachers and parents and checked before they're listed. Free to watch, no sign-up.`,
+    `- [All videos](${SITE_URL}${VIDEOS_HREF}): ${videos.length} short videos for ages 2 to 12, hand-picked by the educators at Comini and loved by the children in our classrooms. Free to watch, no sign-up.`,
     ...TOPICS.map((t) => `- [${t.name} videos](${SITE_URL}${topicHref(t)}): ${videos.filter((v) => v.topic === t.id).length} videos`),
     "",
     "## Blog",

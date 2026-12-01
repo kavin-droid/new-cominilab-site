@@ -120,6 +120,7 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 
 /* ---------- the closing card (the blog's, with Coco) ---------- */
 .vd-cta-wrap { max-width: calc(52rem + 2 * var(--gutter)); padding-top: 72px; padding-bottom: 96px; }
+.vd-cta-wrap.vd-cta-video { max-width: calc(60rem + 2 * var(--gutter)); padding-top: 24px; } /* on a video's page, as wide as the video */
 .vd-cta { display: grid; gap: 16px; align-items: center; padding: 28px 24px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--press-card); }
 .vd-cta-copy { display: grid; gap: 12px; justify-items: start; }
 .vd-cta-title { font-size: 1.5rem; }
@@ -140,18 +141,15 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 .vd-title { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; overflow-wrap: break-word; }
 .vd-player-wrap { padding-bottom: 32px; }
 .vd-player-wrap .bl-frame { margin: 0; }
-.vd-article-col { max-width: 720px; display: grid; gap: 36px; }
+.vd-article-col { display: grid; gap: 36px; } /* the text runs the video's full width (owner, 2026-12-01) */
 .vd-intro { display: grid; gap: 10px; }
-.vd-dek { font-size: clamp(1.12rem, 1.7vw, 1.3rem); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; }
+.vd-intro .vd-article-meta { margin-top: 6px; }
+.vd-dek { font-size: clamp(1.12rem, 1.7vw, 1.3rem); line-height: 1.5; color: var(--ink-soft); }
 .vd-from { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
 .vd-h { font-size: 1.3rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
 .vd-covers { display: grid; gap: 14px; }
 .vd-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .vd-tags li { padding: 6px 12px; background: var(--paper-2); border: 1.5px solid var(--line-soft); font-size: 0.95rem; font-weight: 600; }
-.vd-why { display: grid; gap: 14px; padding: 24px 26px; background: var(--note-soft); border: 1.5px solid #efe4a6; }
-.vd-why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.vd-why li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: 1.05rem; line-height: 1.5; }
-.vd-report { font-size: 0.95rem; color: var(--ink-muted); }
 .vd-morelike { background: var(--paper-2); border-top: 1.5px solid var(--line); padding: 48px 0 80px; }
 .vd-gone { display: grid; justify-items: start; gap: 12px; padding: 36px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--press-card); }
 .vd-gone h2 { font-size: 1.4rem; font-weight: 800; }
@@ -205,8 +203,6 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
   .vd-results { margin-top: 28px; }
   .vd-more .lab-btn { width: 100%; }
 
-  .vd-why { padding: 20px; }
-  .vd-why li { grid-template-columns: 22px 1fr; gap: 10px; font-size: 0.98rem; }
 }
 
 /* tablets: the phone layout, sized up in one column (the blog's rule, owner 2026-11-30) */

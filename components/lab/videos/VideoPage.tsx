@@ -3,7 +3,7 @@
 // card, then more like it. Plain markup apart from the player, so the build renders it for each video and the
 // shared /resources/videos/watch/ page renders the same thing for a video newer than the build.
 import { LAB_URL } from "@/lib/lab/site";
-import { lengthWords, topicById, topicHref, VIDEOS_HREF, whyLines, type Video } from "@/lib/videos/model";
+import { lengthWords, topicById, topicHref, VIDEOS_HREF, type Video } from "@/lib/videos/model";
 import { YouTube } from "../blog/YouTube";
 import { Coco } from "../motion/CocoLive";
 import { VideoGrid } from "./Shelves";
@@ -22,9 +22,9 @@ const ArrowRight = ({ color = "currentColor" }: { color?: string }) => (
 );
 
 /** the way into the app: the blog's closing card, with Coco */
-export function SignInCard() {
+export function SignInCard({ matchVideo = false }: { matchVideo?: boolean }) {
   return (
-    <section className="lab-wrap vd-cta-wrap" aria-labelledby="vd-cta-title">
+    <section className={`lab-wrap vd-cta-wrap${matchVideo ? " vd-cta-video" : ""}`} aria-labelledby="vd-cta-title">
       <div className="vd-cta">
         <div className="vd-cta-copy">
           <h2 id="vd-cta-title" className="lab-h3 vd-cta-title">Pick up where they left off</h2>
@@ -50,16 +50,6 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
           <a href={VIDEOS_HREF} className="lab-link vd-back">
             <ArrowLeft /> All videos
           </a>
-          <p className="vd-article-meta">
-            <a className="vd-article-topic" href={topicHref(topic)}>
-              <TopicBadge topic={v.topic} size={28} />
-              {topic.name}
-            </a>
-            <span aria-hidden="true">·</span>
-            <span>{v.agesLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{lengthWords(v.seconds)}</span>
-          </p>
           <h1 className="vd-title">{v.title}</h1>
         </header>
 
@@ -74,6 +64,17 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
             <div className="vd-intro">
               {v.summary ? <p className="vd-dek">{v.summary}</p> : null}
               <p className="vd-from">From {v.channel}, on YouTube</p>
+              {/* topic, ages and length under the channel line (owner, 2026-12-01) */}
+              <p className="vd-article-meta">
+                <a className="vd-article-topic" href={topicHref(topic)}>
+                  <TopicBadge topic={v.topic} size={28} />
+                  {topic.name}
+                </a>
+                <span aria-hidden="true">·</span>
+                <span>{v.agesLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span>{lengthWords(v.seconds)}</span>
+              </p>
             </div>
 
             {v.concepts.length ? (
@@ -84,27 +85,12 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
                 </ul>
               </div>
             ) : null}
-
-            <div className="vd-why">
-              <h2 className="vd-h">Why it&rsquo;s on this list</h2>
-              <ul>
-                {whyLines(v).map((w) => (
-                  <li key={w}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#2e8e8a" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    <span>{w}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p className="vd-report">
-              Something wrong with this video? <a className="lab-link-inline" href="/contact/">Tell us</a> and we&rsquo;ll take a look.
-            </p>
+            {/* owner, 2026-12-01: no "Why it's on this list" box or "Something wrong?" line */}
           </div>
         </div>
       </article>
 
-      <SignInCard />
+      <SignInCard matchVideo />
 
       {more.length ? (
         <section className="vd-morelike" aria-labelledby="vd-more-title">

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   return withShare(
     {
       title: `${topic.name} videos for children`,
-      description: `${mine.length} free ${topic.name.toLowerCase()} videos for children ${span}, recommended by teachers and parents and checked before they're listed. No sign-up.`,
+      description: `${mine.length} free ${topic.name.toLowerCase()} videos for children ${span}, hand-picked by the educators at Comini and loved by the children in our classrooms.`,
     },
     topicHref(topic),
   );

@@ -6,7 +6,7 @@ import { withShare } from "@/lib/lab/meta";
 export const metadata = withShare(
   {
     title: "Free learning videos for children",
-    description: "Short, free videos for children aged 2 to 12, on stories, numbers, shapes, science, nature and more. Recommended by teachers and parents and checked before they're listed. No sign-up.",
+    description: "Short, free videos for children aged 2 to 12, on stories, numbers, shapes, science, nature and more. Hand-picked by the educators at Comini, and loved by the children in our classrooms.",
   },
   "/resources/videos/",
 );

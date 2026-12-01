@@ -7,7 +7,7 @@ import "../../../_lab/blog/blog.css";
 import "../../../_lab/videos/videos.css";
 
 export const metadata = {
-  ...withShare({ title: "Video", description: "A free video for children, recommended by teachers and parents." }, "/resources/videos/watch/"),
+  ...withShare({ title: "Video", description: "A free video for children, hand-picked by the educators at Comini." }, "/resources/videos/watch/"),
   robots: { index: false, follow: true },
 };
 

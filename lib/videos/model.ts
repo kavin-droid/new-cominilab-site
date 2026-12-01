@@ -167,16 +167,6 @@ export const topicHref = (t: Pick<Topic, "slug">) => `/resources/videos/topic/${
 export const VIDEOS_HREF = "/resources/videos/";
 export const WATCH_HREF = "/resources/videos/watch/";
 
-/** one line on why a video is listed: who recommended it, or what it was found for */
-export function whyLines(v: Video): string[] {
-  const lines: string[] = [];
-  if (v.teacherPick) lines.push(v.recs > 1 ? `Recommended ${v.recs} times by teachers and parents online` : "Recommended by a teacher or parent online");
-  else if (v.concepts.length) lines.push(`Found when we looked for videos about ${v.concepts[0].toLowerCase()}`);
-  lines.push("Checked for children before it was listed");
-  lines.push("Plays here with no comments, and doesn’t roll on into another video");
-  return lines;
-}
-
 /** the closest videos to this one: same topic, ages that overlap, best first */
 export function moreLike(v: Video, all: Video[], n = 4): Video[] {
   const overlap = (o: Video) => o.ages.some((a) => v.ages.includes(a));

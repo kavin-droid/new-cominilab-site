@@ -47,7 +47,7 @@ export function VideosList() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Videos worth watching",
-          description: `Free videos for children, ${agesSpan(all)}, recommended by teachers and parents and checked before they're listed.`,
+          description: `Short videos for children, ${agesSpan(all)}, hand-picked by the educators at Comini and loved by the children in our classrooms. Free to watch.`,
           url: abs(VIDEOS_HREF),
           isPartOf: { "@type": "WebSite", name: "CominiLab", url: abs("/") },
           hasPart: TOPICS.map((t) => ({ "@type": "CollectionPage", name: `${t.name} videos`, url: abs(topicHref(t)) })),
@@ -60,7 +60,7 @@ export function VideosList() {
             <h1 className="lab-h1">
               Videos worth <span className="lab-mark">watching</span>
             </h1>
-            <p className="lab-lede">Short videos for {agesSpan(all)}, recommended by teachers and parents and checked before they&rsquo;re listed. Free to watch, no sign-up.</p>
+            <p className="lab-lede">Hand-picked by the educators at Comini, and loved by the children in our classrooms. Short videos for {agesSpan(all)}, free to watch.</p>
             <p className="vd-stats">
               <span><b>{fmt(all.length)}</b> videos</span>
               <span><b>{TOPICS.length}</b> topics</span>
@@ -128,7 +128,7 @@ export function VideosTopic({ topic }: { topic: Topic }) {
             {topic.name} <span className="lab-mark">videos</span>
           </h1>
           <p className="lab-lede">
-            {fmt(mine.length)} short videos for children, {agesSpan(mine)}, recommended by teachers and parents and checked before they&rsquo;re listed. Free to watch.
+            {fmt(mine.length)} short videos for children, {agesSpan(mine)}, hand-picked by the educators at Comini and loved by the children in our classrooms. Free to watch.
           </p>
         </div>
       </section>
