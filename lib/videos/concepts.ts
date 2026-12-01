@@ -21,6 +21,13 @@ const SAME_AS: Record<string, string> = {
   "vocabulary and word relationships": "Vocabulary",
   "encoding (spelling patterns)": "Spelling patterns",
   "count, read, and write numbers": "Counting",
+  // closest matches, not the same concept (owner, 2026-12-01: "fine for now", raise once before production)
+  "maths story": "Story elements",
+  "measurement": "Length",
+  "water": "States of matter",
+  "animals": "Animal parts and functions",
+  "birds": "Animal parts and functions",
+  "phonetic segmentation and grapheme representation": "Phonemic awareness",
 };
 
 /** the curriculum mark for a video's concept, or undefined when the curriculum has no such concept */

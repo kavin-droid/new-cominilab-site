@@ -76,27 +76,8 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
 
         <div className="lab-wrap vd-article-body">
           <div className="vd-article-col">
-            {/* laid out like an activity's info page in the CominiLab app (owner, 2026-12-01): who made it and
-                chips for topic, ages and length, then Description, then Concepts covered when the video lists them */}
-            <div className="vd-intro">
-              <ul className="vd-chips" aria-label="About this video">
-                <li>
-                  <a className="vd-chip-i vd-chip-link" href={topicHref(topic)}>
-                    <TopicIcon topic={v.topic} size={18} />
-                    {topic.name}
-                  </a>
-                </li>
-                <li className="vd-chip-i">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c-.9-.9-.9-2 0-3 .9 1 .9 2.1 0 3z" stroke="#c23d7d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  {v.agesLabel}
-                </li>
-                <li className="vd-chip-i">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#2e8e8a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  {lengthWords(v.seconds)}
-                </li>
-              </ul>
-            </div>
-
+            {/* laid out like an activity's info page in the CominiLab app (owner, 2026-12-01): Description, Concepts
+                covered (when the video lists them), then Details: chips for topic, ages and length */}
             {v.summary ? (
               <section className="vd-sec">
                 <h2 className="vd-h">Description</h2>
@@ -119,6 +100,26 @@ export function VideoPageBody({ v, more, hrefOf }: { v: Video; more: Video[]; hr
                 </ul>
               </section>
             ) : null}
+            {/* topic, ages and length, in their own section after the concepts (owner, 2026-12-01) */}
+            <section className="vd-sec">
+              <h2 className="vd-h">Details</h2>
+              <ul className="vd-chips" aria-label="Details">
+                <li>
+                  <a className="vd-chip-i vd-chip-link" href={topicHref(topic)}>
+                    <TopicIcon topic={v.topic} size={18} />
+                    {topic.name}
+                  </a>
+                </li>
+                <li className="vd-chip-i">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c-.9-.9-.9-2 0-3 .9 1 .9 2.1 0 3z" stroke="#c23d7d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {v.agesLabel}
+                </li>
+                <li className="vd-chip-i">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" stroke="#2e8e8a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {lengthWords(v.seconds)}
+                </li>
+              </ul>
+            </section>
             {/* owner, 2026-12-01: no "Why it's on this list" box or "Something wrong?" line */}
           </div>
         </div>
