@@ -188,9 +188,11 @@ html:has(.vd-archive) { scroll-behavior: smooth; }
 .vd-chip-link { color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: var(--press); transition: translate 0.18s var(--ease-pop), box-shadow 0.18s ease; }
 .vd-chip-link:hover { translate: 0 -2px; }
 .vd-chip-link:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--shade); }
-.vd-concepts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.vd-concepts li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--paper); border: 1.5px solid var(--line-soft); font-size: 1rem; font-weight: 600; }
-.vd-concept-ic { display: grid; place-items: center; width: 36px; height: 36px; flex: none; background: var(--note-soft); }
+/* concepts sit side by side as chips, wrapping only when they run out of room (owner, 2026-12-01) */
+.vd-concepts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.vd-concepts li { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; background: var(--paper); border: 1.5px solid var(--line-soft); font-size: 0.98rem; font-weight: 600; }
+.vd-concept-ic { display: grid; place-items: center; width: 30px; height: 30px; flex: none; background: var(--note-soft); }
+.vd-concept-ic svg path { stroke: var(--ink); }
 .vd-morelike { background: var(--paper-2); border-top: 1.5px solid var(--line); padding: 48px 0 80px; }
 .vd-gone { display: grid; justify-items: start; gap: 12px; padding: 36px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--press-card); }
 .vd-gone h2 { font-size: 1.4rem; font-weight: 800; }
