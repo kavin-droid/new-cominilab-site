@@ -24,12 +24,12 @@ const ArrowRight = ({ color = "currentColor" }: { color?: string }) => (
 );
 
 /** the card's words (owner, 2026-12-02): videos are not in the CominiLab app yet, so no card promises videos,
- *  saved watching or video picks inside it; the card points to what the app has today */
+ *  saved watching or video picks inside it. List and topic pages: "There's more where that came from"; a video's
+ *  page: "Liked this video? Try CominiLab" with the daily-plan line (owner-chosen wording) */
 export type CardPlace = { on: "list" } | { on: "topic"; topic: string } | { on: "video" };
-const CARD_BODY = "CominiLab has maths games, stories and practice for your child. A short check finds the right level to start them at.";
 function cardCopy(place: CardPlace) {
-  if (place.on === "video") return { button: "Open CominiLab", title: "Liked this video? Try CominiLab", body: CARD_BODY };
-  return { button: "Open CominiLab", title: "Learning that fits your child", body: CARD_BODY };
+  if (place.on === "video") return { button: "Open CominiLab", title: "Liked this video? Try CominiLab", body: "A daily plan built around what your child knows and what’s next, and you see how they’re doing." };
+  return { button: "Open CominiLab", title: "There’s more where that came from", body: "CominiLab picks up from here, with stories, games and adventures made for your child." };
 }
 
 /** the way into the app: the blog's closing card, with Coco */
