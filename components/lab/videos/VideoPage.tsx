@@ -23,13 +23,13 @@ const ArrowRight = ({ color = "currentColor" }: { color?: string }) => (
   </svg>
 );
 
-/** the card's words for where it shows (owner, 2026-12-01): browsing the list leans on picking for the child, a
- *  topic page names its topic, a video's page keeps "pick up where they left off" */
+/** the card's words (owner, 2026-12-02): videos are not in the CominiLab app yet, so no card promises videos,
+ *  saved watching or video picks inside it; the card points to what the app has today */
 export type CardPlace = { on: "list" } | { on: "topic"; topic: string } | { on: "video" };
+const CARD_BODY = "CominiLab has maths games, stories and practice for your child. A short check finds the right level to start them at.";
 function cardCopy(place: CardPlace) {
-  if (place.on === "list") return { button: "Open CominiLab", title: "Too many to choose from?", body: "Sign in to CominiLab and we’ll pick the right videos for your child, based on their age and what they’re learning." };
-  if (place.on === "topic") return { button: "Open CominiLab", title: `The right ${place.topic} videos for your child`, body: `Sign in to CominiLab and we’ll choose ${place.topic} videos that fit their age and what they’re learning.` };
-  return { button: "Open CominiLab", title: "Pick up where they left off", body: "Sign in to CominiLab to save what your child has watched and get videos matched to their age and level." };
+  if (place.on === "video") return { button: "Open CominiLab", title: "Liked this video? Try CominiLab", body: CARD_BODY };
+  return { button: "Open CominiLab", title: "Learning that fits your child", body: CARD_BODY };
 }
 
 /** the way into the app: the blog's closing card, with Coco */
