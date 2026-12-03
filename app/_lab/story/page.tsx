@@ -208,7 +208,7 @@ export default function CominiLabStory() {
               </div>
             </div>
           </PlansIn>
-          <p className="lab-small hm-plan-note lab-rise">One plan covers the whole family. The 7-day trial needs no card on the web.</p>
+          <p className="lab-small hm-plan-note lab-rise">One plan covers the whole family.</p>
         </div>
       </section>
 
