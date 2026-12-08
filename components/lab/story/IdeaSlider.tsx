@@ -22,7 +22,7 @@ const FRUIT: Activity = { type: "mfe", id: "cg-fruit-catch", url: "/lab/try/conc
 // the centre card is the sheepdog game; the other game, then the worksheet, to its right (owner, 2026-11-24)
 const CARDS: Card[] = [
   { label: "Explainer", line: "See how it works", name: "Count the ducks", fx: 0.5, poster: "/lab/thumbs/counting-stage1.webp", clip: "/lab/video/idea-explainer", play: { type: "frame", src: "/explainers/counting/stage1/?embed=1&autoplay=1" }, tryIt: { type: "frame", src: "/explainers/counting/stage1/?embed=1" } },
-  { label: "Story", line: "Watch it in a story", name: "Every Duck Home", fx: 0.5, poster: "/lab/thumbs/story-ducks-v2.webp", clip: "/lab/video/idea-story", play: DUCKS, tryIt: DUCKS },
+  { label: "Story", line: "Watch it in a story", name: "Every Duck Home", fx: 0.5, poster: "/lab/thumbs/story-ducks-v3.webp", clip: "/lab/video/idea-story", play: DUCKS, tryIt: DUCKS },
   { label: "Game", line: "Play with it", name: "Roll Call", fx: 0.62, poster: "/lab/thumbs/roll-call.webp", play: ROLL, tryIt: ROLL },
   { label: "Game", line: "Try it another way", name: "Fruit Catch", fx: 0.5, poster: "/lab/thumbs/fruit-catch-counting.webp", play: FRUIT, tryIt: FRUIT },
   { label: "Worksheet", line: "Practise it", name: "Counting practice", fx: 0.5, poster: "/lab/thumbs/pw-counting.webp", play: SHEET, tryIt: SHEET },
