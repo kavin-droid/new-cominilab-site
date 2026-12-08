@@ -775,6 +775,9 @@ g.go .fs-red { fill: #5B2A2A; } g.go .fs-green { fill: #3CE07A; }
    explainer and the story open upright, filling the screen */
 .st-try-card.k-explainer { --tw: min(1040px, calc(100vw - 40px), calc((100vh - 150px) * 1.6)); }
 .st-try-card.k-explainer .st-try-stage { aspect-ratio: 16 / 10; }
+/* the story opens upright on every screen, like on a phone (owner, 2026-12-08): the full height, a phone's width */
+.st-try-card.k-story { --sh: calc(100dvh - 40px - 64px - 12px); --tw: min(calc(100vw - 40px), calc(max(var(--sh) * 0.44, 340px) + 24px)); }
+.st-try-card.k-story .st-try-stage { aspect-ratio: auto; height: var(--sh); }
 @media (max-width: 640px) {
   .st-try-card.k-explainer, .st-try-card.k-story { --tw: calc(100vw - 24px); }
   .st-try-card.k-explainer .st-try-stage, .st-try-card.k-story .st-try-stage { aspect-ratio: auto; height: calc(100dvh - 24px - 8px - 56px - 8px); }

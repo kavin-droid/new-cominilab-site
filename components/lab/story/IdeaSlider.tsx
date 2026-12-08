@@ -15,7 +15,7 @@ import { PolaroidArc } from "./PolaroidArc";
 // laid out for other shapes and looked poor cropped into the square; their clips were recorded in a square frame,
 // playing themselves: public/lab/video/idea-*.mp4 / .webm)
 type Card = { label: string; line: string; name: string; poster: string; fx: number; play: Activity; tryIt: Activity; clip?: string };
-const DUCKS: Activity = { type: "mfe", id: "coco-m01-every-duck-home-v3", url: "/lab/try/coco-m01-every-duck-home-v3/main.js" };
+const DUCKS: Activity = { type: "mfe", id: "coco-m01-every-duck-home-v3", url: "/lab/try/coco-m01-every-duck-home-v3/main.js", props: { preview: true } };
 const ROLL: Activity = { type: "mfe", id: "roll-call", url: "/lab/try/roll-call/main.js" };
 const SHEET: Activity = { type: "mfe", id: "pw-counting", url: "/lab/try/practice-worksheets/main.js", props: { game: "counting" } };
 const FRUIT: Activity = { type: "mfe", id: "cg-fruit-catch", url: "/lab/try/concept-games/main.js", props: { game: "fruit-catch" } };
