@@ -22,6 +22,11 @@ export function LabFooter() {
         </nav>
         <p className="lab-foot-copy">
           © {new Date().getFullYear()} <a href="https://comini.in" target="_blank" rel="noopener">Comini Learning Pvt Ltd.</a>
+          {/* the legal pages, on every page of the site (owner, 9 Dec 2026: Apple asks for them on the website) */}
+          <span className="lab-foot-legal">
+            <Link href="/legal/terms/">Terms of Use</Link>
+            <Link href="/legal/privacy/">Privacy Policy</Link>
+          </span>
         </p>
       </div>
     </footer>

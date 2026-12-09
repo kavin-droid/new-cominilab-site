@@ -1,0 +1,20 @@
+/* /legal/privacy and /legal/terms: one readable column in the site's colours and type. */
+
+.lg-page { padding: 48px 0 88px; }
+@media (min-width: 1000px) { .lg-page { padding: 72px 0 112px; } }
+
+.lg-col { max-width: 760px; }
+.lg-updated { margin: 12px 0 0; color: var(--ink-muted); font-size: 0.95rem; }
+.lg-intro { margin: 20px 0 0; color: var(--ink-soft); font-size: 1.1rem; line-height: 1.6; }
+
+.lg-sec { margin-top: 36px; }
+.lg-sec h2 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.lg-sec p, .lg-sec li { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; }
+.lg-sec p { margin: 0 0 10px; }
+/* the site's base styles take list bullets off; the legal lists keep them (owner, 9 Dec 2026) */
+.lg-sec ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; list-style: disc outside; }
+.lg-sec li { display: list-item; padding-left: 4px; }
+.lg-sec li::marker { color: var(--ink-muted); }
+
+.lg-other { margin-top: 44px; padding-top: 20px; border-top: 1.5px solid var(--line-soft); color: var(--ink-soft); }
+.lg-other a, .lg-sec a { color: var(--teal-700); font-weight: 600; }

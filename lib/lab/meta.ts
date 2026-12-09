@@ -6,6 +6,8 @@ import type { Metadata } from "next";
  *  - og:image: the Facebook size (1200x630) first, which WhatsApp, LinkedIn, Slack and Facebook use; then the default
  *    (1200x700) and the square LinkedIn one (1200x1200) as alternatives for platforms that pick by shape.
  *  - twitter:image: the X/Twitter size (1200x675), with the large-image card.
+ *  Updated images (owner, 2026-12-09): same file names, so the ?v= date changes with them; WhatsApp, Facebook and
+ *  LinkedIn keep a preview by its address and would otherwise go on showing the old picture.
  */
 /** The site's own address (owner, 2026-12-03: off the here.now review link). It drives canonical links, og:url and
  *  og:image, robots.txt, sitemap.xml, llms.txt and the blog's structured data. Production by default; a staging build
@@ -20,11 +22,11 @@ export const SITE_DESCRIPTION =
   "Daily maths your child looks forward to. Start with a free level check, then get a fresh plan of stories, games and practice every day. Ages 5 to 7.";
 
 const OG_IMAGES = [
-  { url: "/og/cominilab-facebook.jpg", width: 1200, height: 630, alt: "CominiLab: 15 minutes of maths your child will ask for" },
-  { url: "/og/cominilab-default.jpg", width: 1200, height: 700, alt: "CominiLab: 15 minutes of maths your child will ask for" },
-  { url: "/og/cominilab-linkedin.jpg", width: 1200, height: 1200, alt: "CominiLab: 15 minutes of maths your child will ask for" },
+  { url: "/og/cominilab-facebook.jpg?v=2026-12-09", width: 1200, height: 630, alt: "CominiLab: 15 minutes of maths your child will ask for" },
+  { url: "/og/cominilab-default.jpg?v=2026-12-09", width: 1200, height: 700, alt: "CominiLab: 15 minutes of maths your child will ask for" },
+  { url: "/og/cominilab-linkedin.jpg?v=2026-12-09", width: 1200, height: 1200, alt: "CominiLab: 15 minutes of maths your child will ask for" },
 ];
-const TWITTER_IMAGE = { url: "/og/cominilab-twitter.jpg", width: 1200, height: 675, alt: "CominiLab: 15 minutes of maths your child will ask for" };
+const TWITTER_IMAGE = { url: "/og/cominilab-twitter.jpg?v=2026-12-09", width: 1200, height: 675, alt: "CominiLab: 15 minutes of maths your child will ask for" };
 
 /** a page's metadata plus its share preview. `path` is the page's own URL path; `shareTitle` overrides the title in
  *  previews (defaults to "<page title> | CominiLab", or the site title for the home page). */
