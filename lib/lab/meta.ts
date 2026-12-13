@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 /** The site's own address (owner, 2026-12-03: off the here.now review link). It drives canonical links, og:url and
  *  og:image, robots.txt, sitemap.xml, llms.txt and the blog's structured data. Production by default; a staging build
  *  sets it: NEXT_PUBLIC_SITE_URL=https://comini-lab-redesign-stagging.web.app npm run build */
-export const PRODUCTION_URL = "https://comini-lab-redesign.web.app";
+export const PRODUCTION_URL = "https://lab.comini.in";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/+$/, "");
 /** only the production address is meant to be found in search; any other build (staging, a review link) asks search
  *  engines to stay away, so it can't compete with the real site */

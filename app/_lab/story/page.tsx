@@ -193,7 +193,7 @@ export default function CominiLabStory() {
               <div className="hm-plan-head">
                 <span className="hm-plan-name">Full plan</span>
                 <PriceReveal />
-                <p className="lab-small" style={{ color: "var(--ink-soft)" }}>That is about ₹100 a month. Or pay ₹249 month to month. Try it free for 7 days.</p>
+                <p className="lab-small" style={{ color: "var(--ink-soft)" }}>That is about ₹100 a month. Or pay ₹249 month to month.</p>
               </div>
               <ul className="hm-plan-list">
                 <li><Check /> 5 new activities a day, and play as much as they like</li>
@@ -204,7 +204,7 @@ export default function CominiLabStory() {
                 <li><Check /> Up to 4 children</li>
               </ul>
               <div className="hm-plan-foot">
-                <a className="lab-btn lab-btn-teal" href={LAB_URL}>Start the free trial <ArrowRight color="#FFFFFF" /></a>
+                <a className="lab-btn lab-btn-teal" href={LAB_URL}>Choose your plan <ArrowRight color="#FFFFFF" /></a>
               </div>
             </div>
           </PlansIn>

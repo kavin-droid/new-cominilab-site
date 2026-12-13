@@ -35,3 +35,10 @@ Run these from `comini-site`.
 1. Change `PROJECT` and `API_KEY` in `lib/lab/contact-store.ts`. Get the key with `npx firebase-tools apps:sdkconfig WEB <web app id> --project <id>`.
 2. Use that project's own rules plus the `contactMessages` block, and update `firebase/firebase.json` to point at that rules file.
 3. Deploy with `--project <id>`, then run steps 3 to 5 above.
+
+
+## Production rollout — 13 December 2026
+
+On `lab.comini.in` and the production Firebase Hosting aliases, the form POSTs to `https://cominilab-app-28y7k3yp.uc.gateway.dev/v1/public/contact`. The production API saves to `comini-lab-redesign` → Firestore → `contactMessages`, using Admin SDK IAM; direct client reads/writes remain denied. It validates field lengths, email, role and origin, deduplicates unchanged retries and limits accepted messages to 100/hour across instances. Success is shown only after saving. It does not send an email. Other hosts retain the existing staging behavior above.
+
+The production canonical URL is `https://lab.comini.in`. Build with `NEXT_PUBLIC_SITE_URL=https://lab.comini.in npm run build`; the app repo combines `out/` with its SPA output for Hosting. The landing page makes no paid-trial promise while live billing has zero trial days.
