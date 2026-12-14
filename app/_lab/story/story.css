@@ -1025,3 +1025,10 @@ g.go .fs-red { fill: #5B2A2A; } g.go .fs-green { fill: #3CE07A; }
   .wg2.sticky .wg2-row .wg-item.in:has(~ .wg-item.in) { display: grid; }
   .wg2.sticky .wg2-row .wg-pol { --card-w: min(280px, 28vw); }
 }
+
+/* tablets (owner, 2026-12-14): the hero's words and buttons sit a little lower, clear of the cards under the game, and
+   the map's note is bigger */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .st .hx-text { margin-top: calc(clamp(80px, 12.5svh, 150px) + 40px); }
+  .mr-note { font-size: 2.1rem; padding: 16px 30px 18px; }
+}
