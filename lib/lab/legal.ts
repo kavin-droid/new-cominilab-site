@@ -6,7 +6,7 @@
 // (owner, 9 Dec 2026). Data location: Google Cloud in the United States (the app's Firestore is nam5, the API runs in
 // us-central1). Get a legal review before launch.
 
-export const LEGAL_UPDATED = "9 December 2026";
+export const LEGAL_UPDATED = "14 December 2026";
 export const LEGAL_CONTACT = "sai@comini.in";
 export const LEGAL_COMPANY = "Comini Learning Private Limited";
 export const LEGAL_ADDRESS = "Mayflower, 2nd Floor, Off New Kantwadi, Bandra West, Mumbai 400050, India";
@@ -30,8 +30,8 @@ export const PRIVACY: LegalDoc = {
       "About each child: first name, birth month and year, and the interests you pick. We do not ask for a child’s last name.",
       "Learning activity: answers in the level check, activities started and finished, scores, stars, stickers, time spent, the child’s “How did that feel?” answer, and the level we place your child at for each topic.",
       "Ask Coco: the questions you type in the parent area.",
-      "Settings: your choices for reports, reminders, sound and usage sharing; on the phone app, a notification token if you turn notifications on.",
-      "Usage data and error reports, while “Share usage data” is on. It is on by default, and you can switch it off at any time in Parents → Profile. It covers how the app is used: screens opened, taps (including repeated or missed taps), sessions, activities opened, finished or left, level check and sign-up steps, and loading times; and the device: platform, operating system, app version, language and time zone, and a device ID. Each event is linked to your account and to the child using the app at the time (the child’s ID, age band and level), never to their name, and it never includes anything typed. Error reports describe what went wrong in the app. We do not store your IP address. On the web, usage data also goes to Google Analytics; the phone apps send it only to us and do not use Google Analytics.",
+      "Settings: your choices for reminders, progress updates, sound and the daily play time limit; on the phone app, a notification token if you turn notifications on.",
+      "Usage data and error reports, collected for every account to fix problems and improve the app. It covers how the app is used: screens opened, taps (including repeated or missed taps), sessions, activities opened, finished or left, level check and sign-up steps, and loading times; and the device: platform, operating system, app version, language and time zone, and a device ID. Each event is linked to your account and to the child using the app at the time (the child’s ID, age band and level), never to their name, and it never includes anything typed. Error reports describe what went wrong in the app. We do not store your IP address. On the web, usage data also goes to Google Analytics; the phone apps send it only to us and do not use Google Analytics.",
       "Before you create an account: the first steps (choosing a path, the child’s name and age screens, the level check) send the same usage data, keyed only to a device ID. When you create an account on that device, those events are joined to your account.",
       "Payments: card and UPI details go straight to Razorpay (web) or to the App Store or Google Play. We only keep your plan, its status and dates, and the payment provider’s reference. We never see or store card numbers.",
     ] },
@@ -45,23 +45,23 @@ export const PRIVACY: LegalDoc = {
       "To find the right level for your child and choose activities that fit.",
       "To show you reports, answers in Ask Coco and, if you turn them on, reminders and progress updates.",
       "To manage your subscription.",
-      "To fix problems and improve the app (usage data, only while sharing is on).",
+      "To fix problems and improve the app (usage data).",
       "To keep the service secure and meet legal duties.",
     ] },
     { h: "Who we share it with", p: [
-      "Only service providers that run parts of CominiLab for us, under contract: Google Cloud and Firebase (hosting, sign-in, database, notifications), Google Analytics (web usage data, only while sharing is on), Razorpay (web payments), Apple and Google (Sign in with Apple and Google sign-in, and purchases made in their stores). We may also share information if the law requires it, to protect someone’s safety, or with a company that takes over our business, in which case we will tell you first.",
+      "Only service providers that run parts of CominiLab for us, under contract: Google Cloud and Firebase (hosting, sign-in, database, notifications), Google Analytics (web usage data), Razorpay (web payments), Apple and Google (Sign in with Apple and Google sign-in, and purchases made in their stores). We may also share information if the law requires it, to protect someone’s safety, or with a company that takes over our business, in which case we will tell you first.",
     ] },
     { h: "Where your data is stored", p: [
       "CominiLab is run from India. Your data is stored on Google Cloud servers in the United States. By using CominiLab you agree to your information being transferred to and kept there. We use Google’s contractual and security protections for this.",
       "CominiLab is not offered in the European Union or the United Kingdom. If you are there, please do not use the app.",
     ] },
     { h: "How long we keep it", p: [
-      "We keep your account and your children’s profiles while your account is open. Usage data and error reports are deleted after 30 days. Switching “Share usage data” off stops collection straight away and discards events not yet sent. You can clear a child’s progress or delete a child’s profile at any time in Parents → Profile. When you delete your account we delete your account and your children’s data, including the usage data linked to it and to your devices. Payment records may be kept for as long as tax and accounting law requires. A subscription bought in the App Store or Google Play has to be cancelled there; deleting your account does not stop it.",
+      "We keep your account and your children’s profiles while your account is open. Usage data and error reports are deleted after 30 days. You can clear a child’s progress or delete a child’s profile at any time in Parents → Profile. When you delete your account we delete your account and your children’s data, including the usage data linked to it and to your devices. Payment records may be kept for as long as tax and accounting law requires. A subscription bought in the App Store or Google Play has to be cancelled there; deleting your account does not stop it.",
     ] },
     { h: "Your choices and rights", li: [
       "See and correct your details in Parents → Profile → Edit details, and each child’s in their profile.",
       "Delete a child’s progress or profile, or your whole account, in Parents → Profile.",
-      "Turn “Share usage data” (on by default), reminders and email reports on or off in Parents → Profile.",
+      "Turn reminders and progress updates on or off, and set a daily play time limit, in Parents → Profile.",
       `Ask us for a copy of your data, a correction or deletion, or withdraw your consent, by writing to ${LEGAL_CONTACT}. We reply within 30 days (up to 45 days for a complex request, and we will tell you if we need longer).`,
     ] },
     { h: "Children’s privacy", p: [
@@ -111,7 +111,7 @@ export const TERMS: LegalDoc = {
     ] },
     { h: "Using CominiLab", li: [
       "CominiLab is for your family’s personal, non-commercial use.",
-      "“Share usage data” is on by default and helps us fix and improve the app; you can switch it off at any time in Parents → Profile. The Privacy Policy explains what it covers.",
+      "We collect usage data to fix and improve the app. The Privacy Policy explains what it covers and how long we keep it.",
       "Do not copy, resell or take apart the app or its content, upload harmful code, or try to get around its limits or security.",
       "The activities, characters, pictures, sounds and software belong to Comini Learning Private Limited or our licensors.",
     ] },
