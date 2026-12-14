@@ -16,7 +16,7 @@
 .ar-h { grid-area: 1 / 1; display: grid; justify-items: center; align-content: center; gap: 16px; }
 .ar-h .lab-h2, .ar-h .lab-lede { margin: 0; }
 .ar-h .lab-lede { max-width: 52ch; text-wrap: balance; }
-@media (min-width: 961px) { .ar-h .lab-lede { max-width: none; } }
+@media (min-width: 1100px) { .ar-h .lab-lede { max-width: none; } }
 .ar-h-ask { transition: opacity 0.3s ease, translate 0.4s var(--ease-rise, ease), visibility 0s; }
 .ar:not(.is-play) .ar-h-ask { opacity: 0; translate: 0 -16px; visibility: hidden; transition: opacity 0.3s ease, translate 0.4s ease, visibility 0s linear 0.4s; }
 .ar-h-parts { visibility: hidden; }
@@ -116,7 +116,7 @@
 }
 
 /* tablets and phones: two by two */
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
   .ar { --ar-gap: 26px; --card-w: min(280px, calc((100vw - 2 * var(--gutter, 16px) - 26px) / 2), var(--fit-w, 999px)); --tray-w: min(calc(var(--card-w) * 0.8), calc((100vw - 2 * var(--gutter, 16px) - 36px) / 4)); }
   /* the tray is one row of four smaller cards, so the stage fits a screen */
   .ar-tray { flex-wrap: nowrap; gap: 12px; }

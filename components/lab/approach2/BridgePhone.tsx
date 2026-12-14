@@ -35,7 +35,7 @@ const SCATTER = [
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (k: number) => 1 - Math.pow(1 - k, 3);
-const WIDE = "(min-width: 1000px) and (min-height: 640px)";
+const WIDE = "(min-width: 1100px) and (min-height: 640px)";
 const IDLE_MS = 6000;
 // the scroll beats (0..1 through the section): photos in 0.03 to 0.30, the words change 0.36 to 0.46, the phone rises
 // 0.40 to 0.52; from there the stage holds still for dragging

@@ -69,7 +69,7 @@
 
 .lab-wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .lab-section { padding: 88px 0; scroll-margin-top: var(--nav-h); }
-@media (min-width: 1024px) { .lab-section { padding: 128px 0; } }
+@media (min-width: 1100px) { .lab-section { padding: 128px 0; } }
 
 /* ---------- type ---------- */
 .lab-h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
@@ -198,7 +198,7 @@ button.lab-card:active, a.lab-card:active { translate: 3px 3px; box-shadow: 4px 
    tidy three-column grid, with the copyright line under them. */
 .lab-foot-brand { display: flex; align-items: center; gap: 14px; }
 .lab-foot-copy { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--ink-muted); }
-@media (max-width: 767px) {
+@media (max-width: 1099px) {
   .lab-foot-in { flex-direction: column; justify-content: center; text-align: center; gap: 18px; padding-block: 36px 32px; }
   .lab-foot-brand { flex-direction: column; gap: 8px; }
   .lab-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; max-width: 360px; margin-inline: auto; }
@@ -216,7 +216,7 @@ button.lab-card:active, a.lab-card:active { translate: 3px 3px; box-shadow: 4px 
 /* the story page's bar: links in the middle, More opens a small menu, Sign in on the right */
 .lab-nav-story .lab-nav-links { margin: 0 auto; gap: 6px; }
 .lab-nav-story .lab-nav-cta { margin-left: 0; }
-@media (max-width: 1023px) { .lab-nav-story .lab-menu-btn { margin-left: auto; } }
+@media (max-width: 1099px) { .lab-nav-story .lab-menu-btn { margin-left: auto; } }
 .lab-more { position: relative; }
 .lab-more-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
 .lab-more-btn:hover, .lab-more-btn[aria-expanded="true"] { color: var(--ink); background: var(--paper-2); }
@@ -252,10 +252,28 @@ button.lab-card:active, a.lab-card:active { translate: 3px 3px; box-shadow: 4px 
 @keyframes labStoreIn { from { opacity: 0; transform: translateY(18px) scale(0.92); } to { opacity: 1; transform: none; } }
 .lab-store-menu a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .lab-store-menu a:hover, .lab-store-menu a:focus-visible { background: #E8F7F6; }
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .lab-nav-story .lab-nav-cta { display: none !important; }
   .lab-nav-story .lab-store { margin-left: auto; }
   .lab-nav-story .lab-menu-btn { margin-left: 0; }
 }
-@media (max-width: 900px) { .lab-nav-story .lab-logo { width: 72px; } }
+@media (max-width: 767px) { .lab-nav-story .lab-logo { width: 72px; } }
 @media (prefers-reduced-motion: reduce) { .lab-store-ico { transition: none; } }
+
+/* ---- tablets (owner, 2026-12-14): an iPad gets the phone layout (every section switches to its desktop layout at
+   1100px, as the menu does), with text and buttons a step bigger for the larger screen and nothing stretched across
+   it: the opening sections start near the top instead of filling the first screen ---- */
+@media (min-width: 700px) and (max-width: 1099px) {
+  html { font-size: 112.5%; }
+  .lab-menu a { min-height: 60px; font-size: 1.2rem; }
+  .cu-hero, .ct-page { min-height: 0; justify-content: flex-start; }
+  .lab .cu-hero { padding-top: 64px; }
+  .cu-hero-phone { width: 340px; height: 380px; }
+  .lab .ct-page { padding: 64px 0 96px; }
+  .ct-page .ct-grid { max-width: 680px; margin-inline: auto; }
+  .ct-form .ct-row { grid-template-columns: 1fr; gap: 22px; }
+  .ct-in { height: 56px; }
+  .ct-send .lab-btn { width: 100%; justify-content: center; min-height: 58px; }
+  .lab .hm-plans { max-width: 640px; }
+  .lab-foot nav { max-width: 520px; }
+}

@@ -26,7 +26,7 @@ export function HeroParallax() {
     const text = hx.querySelector<HTMLElement>(".hx-text");
     const phone = hx.querySelector<HTMLElement>(".hx-mask");
     const pars = [...hx.querySelectorAll<HTMLElement>(".hx-par")];
-    const narrow = window.matchMedia("(max-width: 900px)");
+    const narrow = window.matchMedia("(max-width: 1099px)");
     let hold = 0;
     let cur = -1;
     let raf = 0;

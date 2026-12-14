@@ -50,7 +50,7 @@ export function ParentTabs({ tabs = DEFAULT_TABS, panels = PANELS, bodies }: { t
             className="hm-tab"
             style={{ order: i * 2 }}
             // on a phone the open row closes again when tapped (the panel sits right under it there)
-            onClick={() => setOn(on === i && window.innerWidth < 1024 ? -1 : i)}
+            onClick={() => setOn(on === i && window.innerWidth < 1100 ? -1 : i)}
             onKeyDown={(e) => onKey(e, i)}
           >
             <span className="hm-tab-ic">{tab.icon}</span>

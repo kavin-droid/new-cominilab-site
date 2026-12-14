@@ -41,7 +41,7 @@
 
 .bl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 .bl-grid > li { display: flex; }
-@media (min-width: 1024px) { .bl-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+@media (min-width: 1100px) { .bl-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
 
 /* the card: the app's library card (.lab-lcard), with the words left-aligned for long titles */
 .bl-card { display: flex; flex-direction: column; width: 100%; background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--press); padding: 10px; color: var(--ink); text-decoration: none; transition: translate 0.18s var(--ease-pop), box-shadow 0.18s ease; }
@@ -56,7 +56,7 @@
 
 /* phones and tablets (owner, 2026-11-30: tablet = the phone layout, sized up): picture-left rows so 68 posts stay
    quick to scan */
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .bl-card { flex-direction: row; gap: 14px; align-items: flex-start; }
   .bl-card-pic { flex: none; width: 96px; }
   .bl-card-pic img { aspect-ratio: 1 / 1; }
@@ -116,7 +116,7 @@
 
 /* round 6: the newest post sits beside the heading as one of the archive's cards, always picture on top */
 .bl-hero-in { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 900px) { .bl-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; } }
+@media (min-width: 1100px) { .bl-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; } }
 .bl-newest { position: relative; display: flex; max-width: 400px; width: 100%; justify-self: center; }
 .bl-newest-note { position: absolute; z-index: 2; top: -14px; left: 14px; rotate: -3deg; }
 .bl-newest .bl-card { flex-direction: column; gap: 0; align-items: stretch; } /* stretch: the phone/tablet row rule sets flex-start, which left the picture and text at their own width */
@@ -145,7 +145,7 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
 
 /* ---------- tablets (640 to 1023px): the phone layout, sized up (owner, 2026-11-30) ----------
    one centred column like the phone, with bigger type, pictures and spacing */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1099px) {
   .bl-hero .lab-wrap, .bl-archive .lab-wrap, .bl-feature-wrap, .bl-article .lab-wrap, .bl-cover-wrap, .bl-cta-wrap, .bl-more .lab-wrap { max-width: calc(680px + 2 * var(--gutter)); }
   .bl-hero { padding: 64px 0 40px; }
   .bl-hero-in { display: grid; gap: 40px; }
@@ -194,7 +194,7 @@ html:has(.bl-archive) { scroll-behavior: smooth; }
   .bl-quote { padding: 28px 36px 30px; }
   .bl-quote blockquote { font-size: 1.45rem; }
 }
-@media (min-width: 640px) and (max-width: 1023px) { .bl-quote blockquote { font-size: 1.55rem; } }
+@media (min-width: 640px) and (max-width: 1099px) { .bl-quote blockquote { font-size: 1.55rem; } }
 
 /* a picture's caption (the line the original post set under it): small and grey, like the cover's credit */
 .bl-caption { margin: 10px 2px 2px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-muted); }

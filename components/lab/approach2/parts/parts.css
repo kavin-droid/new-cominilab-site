@@ -55,7 +55,7 @@ svg .pa-bubble { transform-box: fill-box; animation: paIn 0.5s var(--ease-pop) 0
 @keyframes paTurn { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
 
 /* ---------- tablets and phones: a 2 by 2 grid ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
   .pa { --card-w: min(280px, calc((100vw - 2 * var(--gutter, 16px) - 26px) / 2)); }
   .pa-f-row { grid-template-columns: repeat(2, var(--card-w)); gap: 44px 26px; }
 }

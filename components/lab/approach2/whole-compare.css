@@ -45,7 +45,7 @@
   100% { opacity: 1; scale: 1; rotate: 0deg; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1099px) {
   .wc-sheet { box-shadow: 5px 5px 0 #F1E29A; }
   @media (hover: hover) { .wc-whole:hover .wc-sheet { box-shadow: 8px 8px 0 #F1E29A; } }
 }
