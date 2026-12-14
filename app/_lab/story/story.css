@@ -633,12 +633,11 @@ g.go .fs-red { fill: #5B2A2A; } g.go .fs-green { fill: #3CE07A; }
   .wg2-h { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .wg2-row.hm-pains { grid-template-columns: 1fr; width: 100%; }
   .wg2-row .wg-pol { --card-w: min(290px, 70vw); }
-  /* the "No more" cards in a row you can swipe (owner, 2026-11-25): each new one comes in beside the last and the row
-     slides along to it (WeGetYou.tsx); cards not in yet take no room */
-  .wg2.sticky .wg2-row.hm-pains { display: flex; align-items: flex-start; gap: 16px; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 15vw 18px; box-sizing: border-box; }
-  .wg2.sticky .wg2-row.hm-pains::-webkit-scrollbar { display: none; }
-  .wg2.sticky .wg2-row .wg-item { flex: none; scroll-snap-align: center; }
-  .wg2.sticky .wg2-row .wg-item:not(.in) { display: none; }
+  /* the "No more" cards (owner, 2026-12-14: no scrolling row): one at a time, each new one sliding in and taking the
+     place of the last; cards not in yet take no room */
+  .wg2.sticky .wg2-row.hm-pains { display: flex; justify-content: center; align-items: flex-start; width: 100%; overflow: visible; padding: 8px 0 18px; box-sizing: border-box; }
+  .wg2.sticky .wg2-row .wg-item { flex: none; }
+  .wg2.sticky .wg2-row .wg-item:not(.in), .wg2.sticky .wg2-row .wg-item.in:has(~ .wg-item.in) { display: none; }
   .wg2.sticky .wg2-row .wg-pol { --card-w: 66vw; }
   .wg2.sticky .wg2-row .wg-item.in { animation: wgSideIn 0.6s var(--ease-pop) 0.15s both; }
   .mr-note { font-size: 1.35rem; padding: 12px 18px 14px; }
@@ -1017,4 +1016,12 @@ g.go .fs-red { fill: #5B2A2A; } g.go .fs-green { fill: #3CE07A; }
   .wg2-photo .uc { padding: 8px 8px 0; }
   .wg-cap b { font-size: 1.15rem; }
   .wg-cap span { font-size: 0.95rem; }
+}
+
+/* tablets (owner, 2026-12-14: the relief cards were too big): the three "No more" cards side by side, each coming in
+   beside the last, no scrolling */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .wg2.sticky .wg2-row.hm-pains { gap: 20px; }
+  .wg2.sticky .wg2-row .wg-item.in:has(~ .wg-item.in) { display: grid; }
+  .wg2.sticky .wg2-row .wg-pol { --card-w: min(280px, 28vw); }
 }

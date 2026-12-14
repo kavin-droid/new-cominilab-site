@@ -110,13 +110,6 @@ export function WeGetYou({ heading, worries }: { heading: ReactNode; worries: Wo
   const relief = mode === "sticky" ? shown : resolved;
   const settled: BearMood = relief >= 3 ? "happy" : relief > 0 ? "calm" : "worried";
   const mood: BearMood = shrink > 0.3 ? settled : overwhelmed ? "dizzy" : landed >= 3 ? "worried" : "idle";
-  // on a phone the cards sit in a row you can swipe; each new one slides the row along to it
-  useEffect(() => {
-    const ul = row.current;
-    if (!ul || mode !== "sticky" || !shown || window.innerWidth >= 1100) return;
-    const li = ul.children[shown - 1] as HTMLElement | undefined;
-    if (li) ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: "smooth" });
-  }, [shown, mode]);
 
   if (mode === "flow") {
     return (
