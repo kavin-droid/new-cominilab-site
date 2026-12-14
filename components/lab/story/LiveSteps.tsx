@@ -53,7 +53,7 @@ export const LIVE_STEPS: Record<string, ReactNode> = {
     <span className="ss ss-plan ls-plan" role="img" aria-label="Today's plan on counting: a counting explainer, the duck story, a sheepdog game and a practice sheet">
       <span className="ss-top"><img src="/lab/img/coco-talk.svg" alt="" /><b>Today&apos;s plan</b></span>
       <span className="ss-cards">
-        {[["/lab/thumbs/counting-stage1.webp", "Counting"], ["/lab/thumbs/story-ducks.webp", "Every Duck Home"], ["/lab/thumbs/roll-call.webp", "Roll Call"], ["/lab/thumbs/pw-counting.webp", "Practice"]].map(([src, name], i) => (
+        {[["/lab/thumbs/counting-stage1.webp", "Counting"], ["/lab/thumbs/story-ducks-v3.webp", "Every Duck Home"], ["/lab/thumbs/roll-call.webp", "Roll Call"], ["/lab/thumbs/pw-counting.webp", "Practice"]].map(([src, name], i) => (
           <span key={name} className="ss-card ls-card" style={{ rotate: `${[-2, 1.5, 1, -1.5][i]}deg`, ["--i" as string]: i }}>
             <img src={src} alt="" />
             <b>{name}</b>
