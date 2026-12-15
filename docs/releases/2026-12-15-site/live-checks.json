@@ -1,0 +1,31 @@
+{
+  "host": "https://lab.comini.in",
+  "checkedAt": "2026-12-15T08:23:04.245Z",
+  "complete": true,
+  "checks": [
+    "/ matches merged production export",
+    "/our-story/ matches merged production export",
+    "/approach/ matches merged production export",
+    "/curriculum/ matches merged production export",
+    "/contact/ matches merged production export",
+    "/legal/privacy/ matches merged production export",
+    "/legal/terms/ matches merged production export",
+    "/resources/videos/ matches merged production export",
+    "/robots.txt matches merged production export",
+    "/sitemap.xml matches merged production export",
+    "Learning app HTML, deep links and entry bundle unchanged",
+    "Homepage JS and CSS assets match (17)",
+    "Updated duck-story image available"
+  ],
+  "responsiveBrowserChecks": {
+    "widths": [
+      390,
+      820,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "brokenLandingImages": 0
+  },
+  "localAssetReferencesChecked": 199,
+  "learningAppEntry": "/assets/index-CVVPxa82.js"
+}

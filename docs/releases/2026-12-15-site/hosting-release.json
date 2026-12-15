@@ -1,0 +1,17 @@
+{
+  "project": "comini-lab-redesign",
+  "host": "lab.comini.in",
+  "siteCommit": "9d7df1dd7598629d516ac522ccd07dfa6be017a2",
+  "candidate": "sites/comini-lab-redesign/versions/3f3b64828055bef0",
+  "previousVersion": "sites/comini-lab-redesign/versions/34d5ea8d4754cb43",
+  "siteFiles": 2383,
+  "changedSiteFiles": 1740,
+  "uploadedFiles": 1644,
+  "totalFiles": 9158,
+  "appHtmlHash": "100ac6c34b54f7779fcd63a75a73958ef0c178b4ef501adc004cc7fa02ae36c4",
+  "learningAppAndAssetsPreserved": true,
+  "hostingConfigPreserved": true,
+  "preparedAt": "2026-12-15T08:21:09.225Z",
+  "release": "sites/comini-lab-redesign/channels/live/releases/1797322974777000",
+  "releasedAt": "2026-12-15T08:22:56.835Z"
+}
