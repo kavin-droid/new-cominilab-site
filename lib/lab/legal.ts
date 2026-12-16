@@ -2,11 +2,12 @@
 // asks for them on the website). The app's own /privacy and /terms send people here.
 //
 // Written from what the app does (cominilab-app-v3, the text it showed in-app until 9 Dec 2026), with the company
-// details, the court city, the rights by country and the EU/UK line carried over from the older pages on comini.in
+// details, the court city and the rights by country carried over from the older pages on comini.in
 // (owner, 9 Dec 2026). Data location: Google Cloud in the United States (the app's Firestore is nam5, the API runs in
-// us-central1). Get a legal review before launch.
+// us-central1). Countries: worldwide except mainland China and Vietnam (owner, 16 Dec 2026; it said not EU/UK before).
+// Get a legal review: EU/UK rules for children's data are not covered here yet.
 
-export const LEGAL_UPDATED = "14 December 2026";
+export const LEGAL_UPDATED = "16 December 2026";
 export const LEGAL_CONTACT = "sai@comini.in";
 export const LEGAL_COMPANY = "Comini Learning Private Limited";
 export const LEGAL_ADDRESS = "Mayflower, 2nd Floor, Off New Kantwadi, Bandra West, Mumbai 400050, India";
@@ -53,7 +54,7 @@ export const PRIVACY: LegalDoc = {
     ] },
     { h: "Where your data is stored", p: [
       "CominiLab is run from India. Your data is stored on Google Cloud servers in the United States. By using CominiLab you agree to your information being transferred to and kept there. We use Google’s contractual and security protections for this.",
-      "CominiLab is not offered in the European Union or the United Kingdom. If you are there, please do not use the app.",
+      "CominiLab is available worldwide, except in mainland China and Vietnam.",
     ] },
     { h: "How long we keep it", p: [
       "We keep your account and your children’s profiles while your account is open. Usage data and error reports are deleted after 30 days. You can clear a child’s progress or delete a child’s profile at any time in Parents → Profile. When you delete your account we delete your account and your children’s data, including the usage data linked to it and to your devices. Payment records may be kept for as long as tax and accounting law requires. A subscription bought in the App Store or Google Play has to be cancelled there; deleting your account does not stop it.",
@@ -119,7 +120,7 @@ export const TERMS: LegalDoc = {
       "Levels, reports and suggestions are our best estimate from your child’s answers and activities. They are not a formal assessment or a diagnosis.",
     ] },
     { h: "Availability and changes", p: [
-      "We work to keep CominiLab available and correct, but it may sometimes be unavailable or change. CominiLab is not offered in the European Union or the United Kingdom. We may update these terms; we will tell you in the app before important changes take effect.",
+      "We work to keep CominiLab available and correct, but it may sometimes be unavailable or change. CominiLab is available worldwide, except in mainland China and Vietnam. We may update these terms; we will tell you in the app before important changes take effect.",
     ] },
     { h: "Ending your account", p: [
       "You can delete your account at any time in Parents → Profile. We may suspend an account that breaks these terms.",
