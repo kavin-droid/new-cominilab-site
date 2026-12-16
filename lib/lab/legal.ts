@@ -33,6 +33,7 @@ export const PRIVACY: LegalDoc = {
       "Ask Coco: the questions you type in the parent area.",
       "Settings: your choices for reminders, progress updates, sound and the daily play time limit; on the phone app, a notification token if you turn notifications on.",
       "Usage data and error reports, collected for every account to fix problems and improve the app. It covers how the app is used: screens opened, taps (including repeated or missed taps), sessions, activities opened, finished or left, level check and sign-up steps, and loading times; and the device: platform, operating system, app version, language and time zone, and a device ID. Each event is linked to your account and to the child using the app at the time (the child’s ID, age band and level), never to their name, and it never includes anything typed. Error reports describe what went wrong in the app. We do not store your IP address. On the web, usage data also goes to Google Analytics; the phone apps send it only to us and do not use Google Analytics.",
+      "Screen recordings of the children’s screens, to find and fix problems, whether or not you have an account. A recording is rebuilt from what the app showed and where it was tapped. It can show your child’s first name and their answers. It has no sound and no camera picture, and anything typed into a box is hidden. We never record the parent area, sign-in or payment pages. Only our team can watch the recordings.",
       "Before you create an account: the first steps (choosing a path, the child’s name and age screens, the level check) send the same usage data, keyed only to a device ID. When you create an account on that device, those events are joined to your account.",
       "Payments: card and UPI details go straight to Razorpay (web) or to the App Store or Google Play. We only keep your plan, its status and dates, and the payment provider’s reference. We never see or store card numbers.",
     ] },
@@ -46,7 +47,7 @@ export const PRIVACY: LegalDoc = {
       "To find the right level for your child and choose activities that fit.",
       "To show you reports, answers in Ask Coco and, if you turn them on, reminders and progress updates.",
       "To manage your subscription.",
-      "To fix problems and improve the app (usage data).",
+      "To fix problems and improve the app (usage data and screen recordings).",
       "To keep the service secure and meet legal duties.",
     ] },
     { h: "Who we share it with", p: [
@@ -57,7 +58,7 @@ export const PRIVACY: LegalDoc = {
       "CominiLab is available worldwide, except in mainland China and Vietnam.",
     ] },
     { h: "How long we keep it", p: [
-      "We keep your account and your children’s profiles while your account is open. Usage data and error reports are deleted after 30 days. You can clear a child’s progress or delete a child’s profile at any time in Parents → Profile. When you delete your account we delete your account and your children’s data, including the usage data linked to it and to your devices. Payment records may be kept for as long as tax and accounting law requires. A subscription bought in the App Store or Google Play has to be cancelled there; deleting your account does not stop it.",
+      "We keep your account and your children’s profiles while your account is open. Usage data and error reports are deleted after 30 days. Screen recordings are deleted after 14 days; if you delete your account sooner, its recordings are still deleted when those 14 days end. You can clear a child’s progress or delete a child’s profile at any time in Parents → Profile. When you delete your account we delete your account and your children’s data, including the usage data linked to it and to your devices. Payment records may be kept for as long as tax and accounting law requires. A subscription bought in the App Store or Google Play has to be cancelled there; deleting your account does not stop it.",
     ] },
     { h: "Your choices and rights", li: [
       "See and correct your details in Parents → Profile → Edit details, and each child’s in their profile.",
@@ -112,7 +113,7 @@ export const TERMS: LegalDoc = {
     ] },
     { h: "Using CominiLab", li: [
       "CominiLab is for your family’s personal, non-commercial use.",
-      "We collect usage data to fix and improve the app. The Privacy Policy explains what it covers and how long we keep it.",
+      "We collect usage data and screen recordings to fix and improve the app. The Privacy Policy explains what they cover and how long we keep them.",
       "Do not copy, resell or take apart the app or its content, upload harmful code, or try to get around its limits or security.",
       "The activities, characters, pictures, sounds and software belong to Comini Learning Private Limited or our licensors.",
     ] },
