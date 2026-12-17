@@ -17,6 +17,8 @@
 .an-rise { animation: anRise 0.7s var(--ease-rise) both; }
 .an-copy p.an-rise { animation-delay: 0.3s; }
 .an-copy .lab-btn.an-rise { animation-delay: 0.42s; animation-fill-mode: backwards; }
+/* phones and tablets: the name fills more of the screen (owner, 2026-12-17) */
+@media (max-width: 1099px) { .an-copy .lab-h1 { font-size: clamp(3.2rem, 16vw, 4.9rem); } }
 @keyframes anUp { from { translate: 0 110%; } }
 @keyframes anRise { from { opacity: 0; translate: 0 26px; } }
 @media (min-width: 1100px) {
