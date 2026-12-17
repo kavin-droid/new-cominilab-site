@@ -71,7 +71,6 @@ export function MeetGame() {
           {step === "intro" ? (
             <div className="an-panel" key="intro">
               <span className="lab-note">Sneak peek: 3 cards</span>
-              <h2 className="lab-h2">Can you spot the letter?</h2>
               <p className="an-sub">Find the animal and what it&rsquo;s holding. Say both names out loud. Can you hear the same sound at the start?</p>
               <div className="an-peek">{MEET.map((c) => <img key={c.letter} src={c.img} alt={c.animal.name} width={600} height={873} />)}</div>
               <div className="an-actions">
