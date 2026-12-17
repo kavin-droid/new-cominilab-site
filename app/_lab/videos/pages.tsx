@@ -46,7 +46,7 @@ export function VideosList() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Videos",
+          name: "CominiTube",
           description: `Short videos for children, ${agesSpan(all)}, hand-picked by the educators at Comini and loved by the children in our classrooms. Free to watch.`,
           url: abs(VIDEOS_HREF),
           isPartOf: { "@type": "WebSite", name: "CominiLab", url: abs("/") },
@@ -58,7 +58,7 @@ export function VideosList() {
         <div className="lab-wrap vd-hero-in">
           <div className="vd-hero-copy">
             <h1 className="lab-h1">
-              <span className="lab-mark">Videos</span>
+              <span className="lab-mark">CominiTube</span>
             </h1>
             <p className="lab-lede">Hand-picked by the educators at Comini, and loved by the children in our classrooms. Short videos for {agesSpan(all)}, free to watch.</p>
             <a href="#all-videos" className="lab-btn lab-btn-white vd-browse vd-browse-wide">Browse all videos <ArrowDown /></a>
@@ -93,7 +93,7 @@ export function VideosTopic({ topic }: { topic: Topic }) {
           "@type": "CollectionPage",
           name: `${topic.name} videos for children`,
           url: abs(topicHref(topic)),
-          isPartOf: { "@type": "CollectionPage", name: "Videos", url: abs(VIDEOS_HREF) },
+          isPartOf: { "@type": "CollectionPage", name: "CominiTube", url: abs(VIDEOS_HREF) },
           mainEntity: {
             "@type": "ItemList",
             numberOfItems: mine.length,
@@ -154,7 +154,7 @@ export function VideosVideo({ v }: { v: Video }) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Videos", item: abs(VIDEOS_HREF) },
+            { "@type": "ListItem", position: 1, name: "CominiTube", item: abs(VIDEOS_HREF) },
             { "@type": "ListItem", position: 2, name: topic.name, item: abs(topicHref(topic)) },
             { "@type": "ListItem", position: 3, name: v.title, item: abs(videoHref(v)) },
           ],

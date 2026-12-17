@@ -1,4 +1,4 @@
-// /animoos (owner, 2026-12-17: in the Our Lab menu). The page's code lives in app/_lab/animoos.
+// /animoos (owner, 2026-12-17: in the Our Workshop menu). The page's code lives in app/_lab/animoos.
 import CominiLabLayout from "../_lab/layout";
 import Page, { metadata as pageMeta } from "../_lab/animoos/page";
 import { withShare } from "@/lib/lab/meta";

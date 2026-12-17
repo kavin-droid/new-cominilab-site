@@ -11,7 +11,7 @@ export const LAB_PAGES = [
   { href: "/cominilab/curriculum", label: "Curriculum" },
   { href: "/cominilab/blog", label: "Blog" },
   { href: "/cominilab/contact", label: "Contact" },
-  { href: "/cominilab/resources/videos", label: "Videos" },
+  { href: "/cominilab/resources/videos", label: "CominiTube" },
 ];
 
 /** the site is the story version alone, on short URLs (owner, 2026-11-26): "/", "/approach", "/our-story",

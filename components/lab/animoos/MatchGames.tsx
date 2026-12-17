@@ -103,7 +103,7 @@ export function MatchGames() {
               <div key={`d${round}${side}`} className={`an-deal an-ditto side${side}`} role="group" aria-label={label}>
                 <img src={c.img} alt="" width={566} height={820} />
                 {c.names.map((n, i) => (
-                  <button key={n} type="button" className={cls(side, i)} aria-label={n} aria-pressed={picks[side] === i} onClick={() => tap(side, i)} style={{ left: `${1 + 50 * (i % 2)}%`, top: `${1 + 33 * Math.floor(i / 2)}%` }} />
+                  <button key={n} type="button" className={cls(side, i)} aria-label={n} aria-pressed={picks[side] === i} onClick={() => tap(side, i)} style={{ left: `${5 + 46 * (i % 2)}%`, top: `${3.5 + 32 * Math.floor(i / 2)}%` }} />
                 ))}
               </div>
             );
