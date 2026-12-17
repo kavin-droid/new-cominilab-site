@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { HeroFan } from "@/components/lab/animoos/HeroFan";
 import { MeetGame } from "@/components/lab/animoos/MeetGame";
 import { MatchGames } from "@/components/lab/animoos/MatchGames";
-import { ArrowDown } from "@/components/lab/Icons";
 import "./animoos.css";
 
 export const metadata: Metadata = {
@@ -24,7 +23,10 @@ export default function AnimoosPage() {
             <span className="lab-note an-rise">Playful first steps towards reading</span>
             <h1 id="an-title" className="lab-h1"><span className="an-line"><span>Meet the</span></span><span className="an-line"><span><span className="lab-mark">Animoos</span></span></span></h1>
             <p className="lab-lede an-rise">See the butterfly? Can you spot the <b>B</b> in its wings? Say <b>butterfly</b> slowly and listen for the sound at the start.</p>
-            <a className="lab-btn lab-btn-teal an-rise" href="#meet">Play the games <ArrowDown /></a>
+            <div className="an-ctas an-rise">
+              <a className="lab-btn lab-btn-white" href="#test">Get a test deck</a>
+              <a className="lab-btn lab-btn-teal" href="#meet">Play the games</a>
+            </div>
           </div>
           <HeroFan />
         </div>

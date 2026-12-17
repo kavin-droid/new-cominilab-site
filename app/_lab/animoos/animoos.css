@@ -16,7 +16,10 @@
 .an-line + .an-line > span { animation-delay: 0.1s; }
 .an-rise { animation: anRise 0.7s var(--ease-rise) both; }
 .an-copy p.an-rise { animation-delay: 0.3s; }
-.an-copy .lab-btn.an-rise { animation-delay: 0.42s; animation-fill-mode: backwards; }
+/* the main button on the right; on a phone they stack, the main one on top */
+.an-ctas { display: flex; gap: 16px; }
+.an-ctas.an-rise { animation-delay: 0.42s; }
+@media (max-width: 559px) { .an-ctas { flex-direction: column-reverse; gap: 14px; width: 100%; } }
 /* phones and tablets: the name fills more of the screen (owner, 2026-12-17) */
 @media (max-width: 1099px) { .an-copy .lab-h1 { font-size: clamp(3.2rem, 16vw, 4.9rem); } }
 @keyframes anUp { from { translate: 0 110%; } }
@@ -168,7 +171,7 @@
 .an-test p b { color: var(--ink); }
 .an-test .lab-btn { margin-top: 10px; }
 .an-sets { display: grid; gap: 18px; width: 100%; max-width: 520px; margin: 14px 0 12px; text-align: left; }
-.an-sets > div { display: grid; gap: 6px; align-content: start; padding: 22px 22px 24px; background: #fff; border: 1.5px solid var(--line-soft); border-top: 5px solid var(--teal); }
+.an-sets > div { display: grid; gap: 6px; align-content: start; padding: 22px 22px 24px; background: #fff; border: 1.5px solid var(--line-soft); border-top: 5px solid var(--teal); box-shadow: 6px 6px 0 rgba(13, 13, 13, 0.1); }
 .an-sets > div + div { border-top-color: var(--story); }
 .an-sets strong { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
 .an-sets p { margin-top: 6px; }

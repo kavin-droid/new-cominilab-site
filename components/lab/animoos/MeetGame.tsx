@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MEET } from "@/lib/animoos/data";
-import { ArrowDown, ArrowRight, Check } from "../Icons";
+import { Check } from "../Icons";
 import { useConfetti } from "./Confetti";
 
 // Meet the Animoos: three cards, one at a time. The child taps the animal and what it's holding, hears (says) that both
@@ -75,8 +75,8 @@ export function MeetGame() {
               <p className="an-sub">Find the animal and what it&rsquo;s holding. Say both names out loud. Can you hear the same sound at the start?</p>
               <div className="an-peek">{MEET.map((c) => <img key={c.letter} src={c.img} alt={c.animal.name} width={600} height={873} />)}</div>
               <div className="an-actions">
-                <a className="lab-link" href="#play">Matching games <ArrowDown size={18} /></a>
-                <button type="button" className="lab-btn lab-btn-teal" onClick={() => open(0)}>Start playing <ArrowRight /></button>
+                <a className="lab-link" href="#play">Matching games</a>
+                <button type="button" className="lab-btn lab-btn-teal" onClick={() => open(0)}>Start playing</button>
               </div>
             </div>
           ) : step === "end" ? (
@@ -91,7 +91,7 @@ export function MeetGame() {
               </ul>
               <div className="an-actions">
                 <button type="button" className="lab-btn lab-btn-white" onClick={() => open(0)}>Play again</button>
-                <a className="lab-btn lab-btn-teal" href="#play">Matching games <ArrowDown /></a>
+                <a className="lab-btn lab-btn-teal" href="#play">Matching games</a>
               </div>
             </div>
           ) : (
@@ -125,8 +125,8 @@ export function MeetGame() {
                 </div>
               </div>
               <div className="an-ctrl">
-                {step === "sound" ? <button key="s" type="button" className="lab-btn lab-btn-teal" onClick={letter}>See the letter <ArrowRight /></button> : null}
-                {step === "letter" ? <button key="l" type="button" className="lab-btn lab-btn-teal" onClick={next}>{ci < MEET.length - 1 ? "Next card" : "Finish"} <ArrowRight /></button> : null}
+                {step === "sound" ? <button key="s" type="button" className="lab-btn lab-btn-teal" onClick={letter}>See the letter</button> : null}
+                {step === "letter" ? <button key="l" type="button" className="lab-btn lab-btn-teal" onClick={next}>{ci < MEET.length - 1 ? "Next card" : "Finish"}</button> : null}
               </div>
             </div>
           )}
