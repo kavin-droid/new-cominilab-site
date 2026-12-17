@@ -12,6 +12,9 @@ const base = (size: number) => ({
 export const ArrowRight = ({ size = 22, color = "currentColor" }: P) => (
   <svg {...base(size)}><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
+export const ArrowDown = ({ size = 22, color = "currentColor" }: P) => (
+  <svg {...base(size)}><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 export const Check = ({ size = 18, color = "#2E8E8A" }: P) => (
   <svg {...base(size)}><path d="m5 12.5 4.5 4.5L19 7.5" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );

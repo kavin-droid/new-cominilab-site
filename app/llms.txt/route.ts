@@ -22,6 +22,7 @@ export function GET() {
     `- [Curriculum](${SITE_URL}/curriculum/): the full CominiLab curriculum by age, what a child can do now and what comes next, across maths, reading, language and science`,
     `- [Our story](${SITE_URL}/our-story/): from Comini Microschool's classroom to the learning app it became`,
     `- [Contact](${SITE_URL}/contact/): parents, educators and schools can write to the Comini team`,
+    `- [Animoos](${SITE_URL}/animoos/): a printed card game for children learning letters, where each animal takes the shape of its letter, with three free games to try on the page`,
     "",
     "## Free videos for children",
     "",

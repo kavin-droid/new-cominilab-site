@@ -13,16 +13,17 @@ function isCurrent(path: string, href: string) {
 }
 
 // the story version of the landing page has its own, shorter bar (owner, 2026-11-24):
-// [logo] [Home | Curriculum | Contact | Resources | More] [Sign in] (owner, 2026-12-01: Resources = Videos and Blog,
+// [logo] [Home | Curriculum | Contact | Our Lab | More] [Sign in] (owner, 2026-12-01: Our Lab, called Resources until 2026-12-17, = Videos, Animoos and Blog,
 // More = Our story and Our approach; each menu item has an icon tile and a line under its name)
 const STORY_MAIN = ["/cominilab", "/cominilab/curriculum", "/cominilab/contact"];
 
 type MenuItem = { href: string; label: string; line: string; tint: string; ink: string; icon: string };
 const STORY_MENUS: { label: string; items: MenuItem[] }[] = [
   {
-    label: "Resources",
+    label: "Our Lab",
     items: [
       { href: "/resources/videos", label: "Videos", line: "Free videos for ages 2 to 12", tint: "#E8F7F6", ink: "#2E8E8A", icon: "M3.5 6.5h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM16.5 10.5l5-3v9l-5-3" },
+      { href: "/animoos", label: "Animoos", line: "A card game for little readers", tint: "#FFF1E0", ink: "#B8651B", icon: "M4 7.5l8-2.2 3.4 12.4-8 2.2zM14 5.5l6 1.6-3.2 11.8" },
       { href: "/blog", label: "Blog", line: "Notes for parents on learning and schooling", tint: "#FFF9DB", ink: "#8A6D00", icon: "M5 3.5h10l4 4v13H5zM15 3.5v4h4M8.5 12h7M8.5 16h7" },
     ],
   },
