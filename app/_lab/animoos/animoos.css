@@ -67,6 +67,10 @@
 /* ---------- meet the Animoos ---------- */
 .an-meet, .an-test { background: var(--cream); }
 .an-meet-in { position: relative; max-width: 720px; margin: 0 auto; scroll-margin: calc(var(--nav-h) + 12px) 0 12px; }
+/* who the set is for, over the try-out and under the games' tabs */
+.an-set { margin-bottom: 26px; color: var(--ink-soft); }
+.an-set b { display: block; color: var(--ink); font-size: 1.2rem; line-height: 1.3; }
+.an-level { margin-bottom: 8px; font-weight: 700; }
 .an-panel, .an-turn { display: grid; justify-items: center; }
 .an-panel { gap: 18px; }
 .an-panel > * { animation: anRise 0.5s var(--ease-rise) backwards; }
@@ -107,7 +111,7 @@
 .an-words, .an-both { padding: 8px 12px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 6.6cqw; line-height: 1.3; white-space: nowrap; animation: anPop 0.4s var(--ease-pop) 0.12s backwards; }
 .an-both { animation-delay: 0.4s; }
 .an-words b, .an-both b { color: var(--teal-700); }
-.an-both b { font-size: 1.4em; line-height: 1; }
+.an-both { text-align: center; }
 .an-words em { font-style: normal; font-size: 0.8em; color: var(--ink-muted); }
 .an-big { font-size: 62cqw; line-height: 0.95; font-weight: 800; color: var(--teal-700); animation: anPop 0.55s var(--ease-pop) 0.1s backwards; }
 .an-shape { padding: 8px 14px; background: var(--note); font-weight: 700; font-size: clamp(14px, 5.8cqw, 19px); line-height: 1.3; rotate: -2deg; animation: anPop 0.4s var(--ease-pop) 0.45s backwards; }
@@ -163,6 +167,12 @@
 .an-test p { max-width: 56ch; color: var(--ink-soft); }
 .an-test p b { color: var(--ink); }
 .an-test .lab-btn { margin-top: 10px; }
+.an-sets { display: grid; gap: 18px; width: 100%; max-width: 520px; margin: 14px 0 12px; text-align: left; }
+.an-sets > div { display: grid; gap: 6px; align-content: start; padding: 22px 22px 24px; background: #fff; border: 1.5px solid var(--line-soft); border-top: 5px solid var(--teal); }
+.an-sets > div + div { border-top-color: var(--story); }
+.an-sets strong { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
+.an-sets p { margin-top: 6px; }
+@media (min-width: 700px) { .an-sets { grid-template-columns: 1fr 1fr; max-width: 900px; gap: 24px; } }
 
 /* less motion: everything in place, the hint as a steady ring, the traced line simply there */
 @media (prefers-reduced-motion: reduce) {

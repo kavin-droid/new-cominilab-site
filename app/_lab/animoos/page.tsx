@@ -21,7 +21,7 @@ export default function AnimoosPage() {
       <section className="an-hero" aria-labelledby="an-title">
         <div className="lab-wrap an-hero-in">
           <div className="an-copy">
-            <span className="lab-note an-rise">A card game for little readers</span>
+            <span className="lab-note an-rise">Playful first steps towards reading</span>
             <h1 id="an-title" className="lab-h1"><span className="an-line"><span>Meet the</span></span><span className="an-line"><span><span className="lab-mark">Animoos</span></span></span></h1>
             <p className="lab-lede an-rise">See the butterfly? Can you spot the <b>B</b> in its wings? Say <b>butterfly</b> slowly and listen for the sound at the start.</p>
             <a className="lab-btn lab-btn-teal an-rise" href="#meet">Play the games <ArrowDown /></a>
@@ -64,8 +64,8 @@ export default function AnimoosPage() {
           <div className="an-note-row">
             <h2 id="an-beyond" className="an-h">Moving beyond letters</h2>
             <div>
-              <p>Reading words is about matching letters to sounds and putting sounds together. Our matching gameplay allows for plenty of practice with this.</p>
-              <p>We have an expansion kit (<b>Ditto Ditto</b>) for practice with blends, for kids who are ready for this.</p>
+              <p>Reading words involves matching letters to sounds and putting sounds together. Our matching games offer plenty of playful practice with this.</p>
+              <p><b>Animoo Ditto</b> helps children get familiar with individual letters and their sounds. <b>Ditto Ditto</b> takes things a step further, introducing letter combinations like <b>ch</b> in <i>cheese</i> and <b>tr</b> in <i>train</i>.</p>
             </div>
           </div>
         </div>
@@ -75,6 +75,18 @@ export default function AnimoosPage() {
         <div className="lab-wrap">
           <span className="lab-note">Help us test the first batch</span>
           <h2 id="an-test-h" className="lab-h2">Play with a real deck</h2>
+          <div className="an-sets">
+            <div>
+              <h3 className="lab-h3">Animoos + Animoo Ditto</h3>
+              <strong>For pre-readers · Typically ages 4–5</strong>
+              <p>Discover letters and their sounds with the Animoos, trace their shapes and play a matching game.</p>
+            </div>
+            <div>
+              <h3 className="lab-h3">Ditto Ditto</h3>
+              <strong>For beginning readers</strong>
+              <p>Already familiar with letters and their sounds? Match pictures with the letters and letter combinations their names start with.</p>
+            </div>
+          </div>
           <p>We&rsquo;re printing our first batch of Animoos and have about 15 copies for families to try. We&rsquo;d love to hear what your child spots straight away, what&rsquo;s tricky and what they want to play again.</p>
           <p><b>Comini parents</b>, please ping Sai for a free copy.</p>
           <p>Got this link on WhatsApp or found us another way? Let us know you&rsquo;re interested.</p>

@@ -59,17 +59,19 @@ export function MeetGame() {
   const letter = () => { setStep("letter"); burst(14); };
   const next = () => { if (ci < MEET.length - 1) open(ci + 1); else { setStep("end"); burst(26); } };
 
-  const title = step === "find" ? "What can you see?" : step === "sound" ? "Same sound!" : "Meet the letter!";
-  const line = step !== "find" ? card.say : !found.length ? "Tap the animal, then what it’s holding." : want === "object" ? "Now tap what it’s holding." : want === "animal" ? "Now tap the animal." : "You found both!";
+  const title = step === "find" ? "What can you see?" : step === "sound" ? "Same sound!" : `Meet the letter ${card.letter}!`;
+  const sound = <b>/{card.letter.toLowerCase()}/</b>;
+  const line = step === "letter" ? <><b>{card.letter}</b> makes the {sound} sound in <b>{card.animal.name.toLowerCase()}</b> and <b>{card.object.name.toLowerCase()}</b>.</> : step === "sound" ? card.say : !found.length ? "Tap the animal, then what it’s holding." : want === "object" ? "Now tap what it’s holding." : want === "animal" ? "Now tap the animal." : "You found both!";
 
   return (
     <section id="meet" className="an-band an-meet" aria-label="Meet the Animoos" data-no-reveal>
       <div className="lab-wrap">
+        <p className="an-set"><b>Animoos + Animoo Ditto</b>For pre-readers · Typically ages 4–5</p>
         <div className="an-meet-in" ref={box}>
           {step === "intro" ? (
             <div className="an-panel" key="intro">
               <span className="lab-note">Sneak peek: 3 cards</span>
-              <h2 className="lab-h2">Meet the Animoos</h2>
+              <h2 className="lab-h2">Can you spot the letter?</h2>
               <p className="an-sub">Find the animal and what it&rsquo;s holding. Say both names out loud. Can you hear the same sound at the start?</p>
               <div className="an-peek">{MEET.map((c) => <img key={c.letter} src={c.img} alt={c.animal.name} width={600} height={873} />)}</div>
               <div className="an-actions">
@@ -111,7 +113,7 @@ export function MeetGame() {
                   {step === "sound" ? (
                     <div className="an-reveal" key="sound">
                       <span className="an-words">{lead(card.animal.name)} <em>and</em> {lead(card.object.name)}</span>
-                      <span className="an-both">both start with <b>{card.letter.toLowerCase()}</b></span>
+                      <span className="an-both">both start with<br />the {sound} sound</span>
                     </div>
                   ) : null}
                   {step === "letter" ? (

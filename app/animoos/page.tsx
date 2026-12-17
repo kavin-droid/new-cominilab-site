@@ -4,7 +4,7 @@ import Page, { metadata as pageMeta } from "../_lab/animoos/page";
 import { withShare } from "@/lib/lab/meta";
 
 export const metadata = withShare(pageMeta, "/animoos/", undefined, {
-  image: { url: "/og/animoos.jpg", width: 1200, height: 630, alt: "Animoos, a card game for little readers: ants in the shape of an A, a butterfly in the shape of a B and a cat in the shape of a C" },
+  image: { url: "/og/animoos.jpg", width: 1200, height: 630, alt: "Meet the Animoos, playful first steps towards reading: ants in the shape of an A, a butterfly in the shape of a B and a cat in the shape of a C" },
 });
 
 export default function Route() {

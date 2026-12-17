@@ -8,8 +8,8 @@ import { useConfetti } from "./Confetti";
 // Two matching games, four rounds each: tap one thing on each card. A wrong pair shakes and clears; the right one pops
 // and stays. After 7 quiet seconds, with the cards on screen, the pair glows.
 const GAMES = [
-  { name: "Animoo Ditto", help: "Tap one item on each card. Look for an Animoo and its letter, two identical letters or two of the same Animoo." },
-  { name: "Ditto Ditto", help: "Tap a picture on one card and the letter or letters that start its name on the other." },
+  { name: "Animoo Ditto", level: "Included with Animoos · For pre-readers", help: "Tap one item on each card. Look for an Animoo and its letter, two identical letters or two of the same Animoo." },
+  { name: "Ditto Ditto", level: "Ditto Ditto · For beginning readers", help: "Tap a picture on one card and the letter or letters that start its name on the other." },
 ];
 const HINT_MS = 7000;
 type Picks = [number | null, number | null];
@@ -79,6 +79,7 @@ export function MatchGames() {
         <div className="an-tabs" role="group" aria-label="Choose a game">
           {GAMES.map((g, i) => <button key={g.name} type="button" aria-pressed={game === i} onClick={() => i !== game && deal(i, 0)}>{g.name}</button>)}
         </div>
+        <p className="an-level" aria-live="polite">{GAMES[game].level}</p>
         <p className="an-help">{GAMES[game].help}</p>
         <div className="an-tools">
           <b>Round {round + 1} of {rounds.length}</b>
